@@ -1,0 +1,16 @@
+# Limitations and Threats to Validity
+
+> Updated continuously as new findings emerge. Currently covers dataset and environment constraints identified during **M0**.
+
+## Dataset Limitations (FVC2004 B Subsets)
+
+1. **Very small sample size:** Only **10 identities × 8 impressions = 80 images** per database (240 images total across `DB1_B`, `DB2_B`, and `DB3_B`). This severely limits statistical power for verification metrics (EER, FAR at low operating points), identification metrics (especially Rank-5 with a 10-identity gallery), and deep-learning generalization.
+2. **Independent sensors without cross-sensor pairing:** `DB1_B`, `DB2_B`, and `DB3_B` come from different acquisition setups and image sizes (`640×480`, `328×364`, `300×480`) and must not be pooled into shared identities.
+3. **Uncalibrated TIFF DPI metadata:** Every TIFF header reports `(1.0, 1.0)` DPI. Image-space measurements cannot be automatically converted to millimeters from file headers alone.
+4. **Cross-database background/contrast differences:** `DB1_B` has a bright background with some low-contrast images (`min std = 20.26`), `DB2_B` has a fixed `12.21%` bright border region, and `DB3_B` has a dark background capped at intensity `240`. Naive global thresholding will fail across databases.
+5. **No `A` subsets or `DB4`:** By project specification, evaluation and deep-learning experiments are restricted to `DB1_B`, `DB2_B`, and `DB3_B`. Deep-learning results will therefore be exploratory comparisons rather than production-grade benchmarks.
+
+## Environment Notes
+
+- `opencv-python` and `scikit-image` are not currently installed in the `ml_dl` conda environment; they will be evaluated/installed during M1.
+- `nbconvert` is not installed; notebooks can be executed via `ipykernel` / `jupyter_client` or interactively in VS Code / Jupyter.

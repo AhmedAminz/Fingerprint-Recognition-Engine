@@ -1,1 +1,61 @@
 # Fingerprint-Recognition-Engine
+
+End-to-end fingerprint recognition system comparing a **classical minutiae-based engine** (Crossing Number + geometric matching) with a **PyTorch Siamese CNN engine**, sharing a single preprocessing pipeline and evaluation framework on the **FVC2004 B** subsets (`DB1_B`, `DB2_B`, `DB3_B`).
+
+## Current Status
+
+| Phase | Scope | Status |
+| --- | --- | --- |
+| **M0** | Environment, dataset loader, storage, manifests, tests, exploration notebook | **Complete** |
+| **M1** | Shared preprocessing pipeline | Pending |
+| **M2** | Minutiae extraction & validation | Pending |
+| **M3** | Classical matching | Pending |
+| **M4** | Verification & identification modes | Pending |
+| **M5** | Evaluation framework | Pending |
+| **M6** | Deep learning engine (Siamese CNN) | Pending |
+| **M7** | Streamlit application | Pending |
+| **M8** | Final validation & universal report | Pending |
+
+## Project Structure
+
+```text
+Fingerprint-Recognition-Engine/
+├── data/
+│   ├── raw/            # Local FVC2004 B datasets (ignored by Git)
+│   ├── processed/      # Cached preprocessing outputs (ignored by Git)
+│   ├── templates/      # Extracted templates (ignored by Git)
+│   └── manifests/      # Generated CSV manifests & validation JSON
+├── notebooks/          # Experimental notebooks (01 completed)
+├── src/
+│   ├── data/           # Dataset models, loader, manifest generator (M0)
+│   ├── storage/        # CSV, JSON, NPZ filesystem utilities (M0)
+│   ├── preprocessing/  # Shared pipeline (M1)
+│   ├── classical/      # Minutiae & matcher (M2-M4)
+│   ├── deep_learning/  # Siamese CNN (M6)
+│   └── evaluation/     # Metrics & visualizations (M5)
+├── app/                # Streamlit UI (M7)
+├── experiments/        # Configs & saved results
+├── tests/              # Unit & integration test suite
+└── docs/               # Phase documentation & logs
+```
+
+## Quickstart (M0)
+
+Use the `ml_dl` conda environment (Python 3.12):
+
+```bash
+conda activate ml_dl
+
+# Regenerate FVC2004 B CSV manifests and validation report
+python -m src.data.manifest
+
+# Run test suite
+pytest
+```
+
+## Documentation
+
+- [Architecture](docs/architecture.md)
+- [Dataset Documentation](docs/dataset_documentation.md)
+- [Development Log](docs/development_log.md)
+- [Limitations](docs/limitations.md)
