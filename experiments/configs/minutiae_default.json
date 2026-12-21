@@ -1,0 +1,22 @@
+{
+  "extraction": {
+    "fallback_to_orientation_field": true,
+    "roi_dist_quality_scale": 20.0,
+    "trace_steps": 8
+  },
+  "preprocessing_config_name": "default_hwj_v1",
+  "template_config_name": "cn_hwj_v1",
+  "validation": {
+    "broken_ridge_angle_tol_deg": 40.0,
+    "broken_ridge_collinear_tol_deg": 40.0,
+    "broken_ridge_max_dist": 14.0,
+    "crossing_artifact_radius": 3.0,
+    "image_border_margin": 10,
+    "min_coherence": 0.15,
+    "min_component_pixels": 15,
+    "min_same_type_dist": 4.0,
+    "remove_crossing_artifacts": true,
+    "roi_border_margin": 10.0,
+    "spur_max_dist": 12.0
+  }
+}
