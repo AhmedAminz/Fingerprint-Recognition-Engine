@@ -25,8 +25,8 @@ class ROISegmentationConfig:
     """
 
     block_size: int = 16
-    std_threshold_ratio: float = 0.25
-    min_std_threshold: float = 6.0
+    std_threshold_ratio: float = 0.30
+    min_std_threshold: float = 1.0
     morph_closing_size: int = 2
     border_margin: int = 4
     keep_largest_component: bool = True
