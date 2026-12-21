@@ -19,3 +19,8 @@
 
 - Default parameters (`default_hwj_v1`) are shared globally across all three sensors; very faint/dry `DB1_B` impressions still yield small ROIs (~7% coverage).
 - Block-smoothed orientation/frequency estimation can soften ridge flow near singular points (cores and deltas).
+
+## Minutiae Extraction & Validation Limitations (M2)
+
+- At least one low-contrast/partial `DB2_B` template yields only **4 validated minutiae**, leaving very few geometric correspondences for classical matching.
+- Bifurcations outnumber endings (~60% vs ~40%), likely due to occasional ridge bridging during enhancement/thinning.

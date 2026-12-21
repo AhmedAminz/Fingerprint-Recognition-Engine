@@ -18,3 +18,15 @@
   - Ridge occupancy inside ROI: `49.76%` (`DB1_B`), `49.19%` (`DB2_B`), `50.46%` (`DB3_B`).
   - Mean runtime/image: `514.36 ms` (`DB1_B`), `257.48 ms` (`DB2_B`), `361.84 ms` (`DB3_B`).
 - **Notebook artifacts:** `notebooks/02_preprocessing_experiments.ipynb` and `notebooks/03_preprocessing_visualization.ipynb`.
+
+## M2-E1 — Full 240-Template CN Extraction & Multi-Rule Validation
+- **Date:** 2026-12-22
+- **Config:** `experiments/configs/minutiae_default.json` (`cn_hwj_v1`, consuming `default_hwj_v1` skeletons).
+- **Outputs:** `experiments/results/m2_minutiae_metrics.csv`, `experiments/results/m2_minutiae_summary.json`, 240 per-impression templates under `data/templates/cn_hwj_v1/` (gitignored).
+- **Results:**
+  - Mean validated minutiae per template: `39.35` (`DB1_B`), `39.36` (`DB2_B`), `53.94` (`DB3_B`).
+  - Retention rate from raw CN candidates: `30.61%` (`DB1_B`), `30.91%` (`DB2_B`), `36.94%` (`DB3_B`).
+  - Minimum validated minutiae: `10` (`DB1_B`), `4` (`DB2_B`), `30` (`DB3_B`).
+  - Dominant rejection reason: `roi_border` (`16,728` total across 240 images), followed by `spur` (`1,520`) and `low_coherence` (`1,100`).
+  - Mean extract + validate runtime: `68.7 ms` (`DB1_B`), `27.8 ms` (`DB2_B`), `35.1 ms` (`DB3_B`).
+- **Notebook artifacts:** `notebooks/04_minutiae_extraction.ipynb` and `notebooks/05_minutiae_validation.ipynb`.

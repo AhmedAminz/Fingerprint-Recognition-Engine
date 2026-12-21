@@ -1,6 +1,6 @@
 # System Architecture
 
-> **Status:** Milestones **M0** and **M1** completed. Components marked *Planned* have directory placeholders only and are not yet implemented.
+> **Status:** Milestones **M0**, **M1**, and **M2** completed. Components marked *Planned* have directory placeholders only and are not yet implemented.
 
 ## High-Level Design
 
@@ -12,16 +12,17 @@ flowchart TD
     Loader --> Manifests["data/manifests/ CSV & JSON (M0 - Implemented)"]
     Loader --> Storage["src/storage/ CSV, JSON, NPZ (M0 - Implemented)"]
     Loader --> Prep["src/preprocessing/ Shared 8-Stage Pipeline (M1 - Implemented)"]
-    Prep --> Classical["src/classical/ Minutiae & Matching (Planned: M2-M4)"]
+    Prep --> Minutiae["src/classical/ CN Extraction, Validation & Templates (M2 - Implemented)"]
+    Minutiae --> Matcher["src/classical/ Matching & Modes (Planned: M3-M4)"]
     Prep --> DL["src/deep_learning/ Siamese CNN (Planned: M6)"]
-    Classical --> Eval["src/evaluation/ Metrics & Curves (Planned: M5)"]
+    Matcher --> Eval["src/evaluation/ Metrics & Curves (Planned: M5)"]
     DL --> Eval
-    Classical --> App["app/ Streamlit UI (Planned: M7)"]
+    Matcher --> App["app/ Streamlit UI (Planned: M7)"]
     DL --> App
     Eval --> App
 ```
 
-## Implemented Modules (M0–M1)
+## Implemented Modules (M0–M2)
 
 | Module | Responsibility |
 | --- | --- |
@@ -36,6 +37,11 @@ flowchart TD
 | `src/preprocessing/enhancement.py` | Stages 6–8: single-FFT quantized Gabor filter bank, binarization (`gabor_zero` / `adaptive_mean`), and vectorized Zhang-Suen thinning. |
 | `src/preprocessing/pipeline.py` | `PreprocessingPipeline` orchestrator plus composite-ID NPZ/JSON cache and config helpers. |
 | `src/preprocessing/visualization.py` | Reusable Matplotlib renderers (`render_stage_on_axis`, `plot_pipeline_overview`, `plot_stage_detail`). |
+| `src/classical/models.py` | `Minutia`, `ExtractionConfig`, `ValidationConfig`, `ExtractionResult`, `ValidationResult`, and `FingerprintTemplate`. |
+| `src/classical/minutiae_extraction.py` | Vectorized Rutovitz Crossing Number extractor with branch-traced directed orientations and quality scoring. |
+| `src/classical/minutiae_validation.py` | 8-rule false-minutiae validator recording per-reason rejection diagnostics. |
+| `src/classical/templates.py` | Template builder and composite-ID JSON persistence (`save_template`, `load_template`, `load_database_templates`). |
+| `src/classical/visualization.py` | Minutiae overlay and 4-panel validation comparison renderers. |
 
 ## Namespace Isolation Strategy
 

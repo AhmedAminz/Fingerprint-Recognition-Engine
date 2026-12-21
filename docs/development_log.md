@@ -70,4 +70,37 @@ Implement the modular, configurable 8-stage shared preprocessing pipeline (`src/
 - *(followed by this documentation commit)*
 
 ### Next Phase
-**M2 — Minutiae Extraction & Validation** (pending user approval).
+**M2 — Minutiae Extraction & Validation** (completed below).
+
+---
+
+## M2 — Minutiae Extraction, Validation & Templates (2026-12-22)
+
+### Objective
+Implement Rutovitz Crossing Number (CN) minutiae extraction, directed branch-traced orientation estimation, targeted multi-rule false-minutiae validation, per-impression immutable templates with composite-ID persistence, visualizations, tests, notebooks `04` and `05`, and documentation.
+
+### Note on Git Push
+`git push origin main` for M1 commits failed with transient DNS error (`Could not resolve host: github.com`); will retry when connectivity is available.
+
+### Decisions & Justifications
+1. **Branch-traced directed orientations (`[0, 2π)`):** Resolves the `π` ambiguity of the axial orientation field for both endings (ridge trace) and bifurcations (stem opposite the closest-angle forked pair).
+2. **8 surgical validation rules:** Kept rejection diagnostics per reason (`roi_border`, `spur`, `broken_ridge`, `small_component`, `low_coherence`, `crossing_artifact`, `same_type_cluster`, `image_border`) and avoided aggressive blanket distance pruning.
+3. **One JSON template per impression:** Preserves multiple templates per identity without merging/averaging.
+
+### Verification
+- `pytest` (in `ml_dl`): **67 passed, 0 failed** in `3.83s` (7 new test functions in `tests/test_minutiae.py`).
+- Extracted & saved **240/240** templates under `data/templates/cn_hwj_v1/` (gitignored).
+- Executed `notebooks/04_minutiae_extraction.ipynb` and `notebooks/05_minutiae_validation.ipynb`.
+
+### Commits
+- `64909e0` — `feat(classical): add minutia, validation, and template data models`
+- `af7a43f` — `feat(classical): implement Crossing Number minutiae extractor`
+- `11e1456` — `feat(classical): implement multi-rule minutiae validation stage`
+- `f66db5c` — `feat(classical): add template builder and composite-ID JSON storage`
+- `264740a` — `feat(classical): add minutiae and validation visualization helpers`
+- `df67373` — `test(classical): add CN extraction, validation, and template tests`
+- `e1cdc27` — `chore(experiments): save M2 minutiae config, 240-template metrics, and summary`
+- *(followed by notebooks `04`–`05` and this documentation commit)*
+
+### Next Phase
+**M3 — Classical Matching Algorithm** (pending user approval).
