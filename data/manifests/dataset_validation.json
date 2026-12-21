@@ -1,0 +1,111 @@
+{
+  "cross_database_duplicate_hashes": {},
+  "databases": {
+    "DB1_B": {
+      "database_name": "DB1_B",
+      "duplicate_hashes": {},
+      "duplicate_identity_impressions": [],
+      "duplicate_record_ids": [],
+      "formats": {
+        "TIFF": 80
+      },
+      "image_dimensions": {
+        "640x480": 80
+      },
+      "impressions_per_identity": {
+        "DB1_B/101": 8,
+        "DB1_B/102": 8,
+        "DB1_B/103": 8,
+        "DB1_B/104": 8,
+        "DB1_B/105": 8,
+        "DB1_B/106": 8,
+        "DB1_B/107": 8,
+        "DB1_B/108": 8,
+        "DB1_B/109": 8,
+        "DB1_B/110": 8
+      },
+      "modes": {
+        "L": 80
+      },
+      "num_identities": 10,
+      "readable_records": 80,
+      "source_dir": "DB1",
+      "total_records": 80,
+      "unparsed_files": [],
+      "unreadable_records": 0
+    },
+    "DB2_B": {
+      "database_name": "DB2_B",
+      "duplicate_hashes": {},
+      "duplicate_identity_impressions": [],
+      "duplicate_record_ids": [],
+      "formats": {
+        "TIFF": 80
+      },
+      "image_dimensions": {
+        "328x364": 80
+      },
+      "impressions_per_identity": {
+        "DB2_B/101": 8,
+        "DB2_B/102": 8,
+        "DB2_B/103": 8,
+        "DB2_B/104": 8,
+        "DB2_B/105": 8,
+        "DB2_B/106": 8,
+        "DB2_B/107": 8,
+        "DB2_B/108": 8,
+        "DB2_B/109": 8,
+        "DB2_B/110": 8
+      },
+      "modes": {
+        "L": 80
+      },
+      "num_identities": 10,
+      "readable_records": 80,
+      "source_dir": "DB2",
+      "total_records": 80,
+      "unparsed_files": [],
+      "unreadable_records": 0
+    },
+    "DB3_B": {
+      "database_name": "DB3_B",
+      "duplicate_hashes": {},
+      "duplicate_identity_impressions": [],
+      "duplicate_record_ids": [],
+      "formats": {
+        "TIFF": 80
+      },
+      "image_dimensions": {
+        "300x480": 80
+      },
+      "impressions_per_identity": {
+        "DB3_B/101": 8,
+        "DB3_B/102": 8,
+        "DB3_B/103": 8,
+        "DB3_B/104": 8,
+        "DB3_B/105": 8,
+        "DB3_B/106": 8,
+        "DB3_B/107": 8,
+        "DB3_B/108": 8,
+        "DB3_B/109": 8,
+        "DB3_B/110": 8
+      },
+      "modes": {
+        "L": 80
+      },
+      "num_identities": 10,
+      "readable_records": 80,
+      "source_dir": "DB3",
+      "total_records": 80,
+      "unparsed_files": [],
+      "unreadable_records": 0
+    }
+  },
+  "dataset_root": "data/raw/fvc2004",
+  "is_valid": true,
+  "readable_records": 240,
+  "total_records": 240,
+  "unique_hashes": 240,
+  "unique_record_ids": 240,
+  "unreadable_records": 0
+}
