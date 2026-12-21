@@ -6,7 +6,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.figure import Figure
 
-from src.classical.models import Minutia, ValidationResult
+from src.classical.matching_models import MatchResult
+from src.classical.models import FingerprintTemplate, Minutia, ValidationResult
 
 
 def _draw_minutiae(
@@ -154,5 +155,66 @@ def plot_validation_comparison(
     axes[3].set_title(f"Rejected\n({len(validation.rejected)} filtered)", fontsize=9)
     axes[3].axis("off")
 
+    fig.tight_layout()
+    return fig
+
+
+def plot_matched_minutiae(
+    probe_bg: np.ndarray,
+    gallery_bg: np.ndarray,
+    probe_template: FingerprintTemplate,
+    gallery_template: FingerprintTemplate,
+    match_result: MatchResult,
+    max_lines: int = 40,
+    figsize: tuple[float, float] = (12.0, 5.5),
+) -> Figure:
+    """Visualize side-by-side probe and gallery minutiae with matched correspondence lines."""
+    hp, wp = probe_bg.shape[:2]
+    hg, wg = gallery_bg.shape[:2]
+    gap = 24
+    canvas_h = max(hp, hg)
+    canvas_w = wp + gap + wg
+    canvas = np.full((canvas_h, canvas_w), 25, dtype=np.uint8)
+    canvas[:hp, :wp] = probe_bg.astype(np.uint8)
+    canvas[:hg, wp + gap : wp + gap + wg] = gallery_bg.astype(np.uint8)
+
+    fig, ax = plt.subplots(figsize=figsize)
+    ax.imshow(canvas, cmap="gray", vmin=0, vmax=255)
+
+    p_coords = probe_template.coordinates()
+    g_coords = gallery_template.coordinates()
+    if len(p_coords) > 0:
+        ax.scatter(p_coords[:, 0], p_coords[:, 1], s=18, facecolors="none", edgecolors="#90a4ae", linewidths=0.8)
+    if len(g_coords) > 0:
+        ax.scatter(
+            g_coords[:, 0] + wp + gap,
+            g_coords[:, 1],
+            s=18,
+            facecolors="none",
+            edgecolors="#90a4ae",
+            linewidths=0.8,
+        )
+
+    pairs = sorted(match_result.matched_pairs, key=lambda p: p.spatial_dist)[:max_lines]
+    for pair in pairs:
+        px, py = p_coords[pair.probe_idx]
+        gx, gy = g_coords[pair.gallery_idx]
+        color = "#00e676" if pair.same_type else "#ffea00"
+        ax.plot([px, gx + wp + gap], [py, gy], color=color, linewidth=0.9, alpha=0.85)
+        ax.scatter([px, gx + wp + gap], [py, gy], s=26, color=color, zorder=4)
+
+    rot_txt = (
+        f", rot={match_result.transform.rotation_deg:.1f}°"
+        if match_result.transform is not None
+        else ""
+    )
+    ax.set_title(
+        f"{match_result.matcher_name}: {match_result.probe_id} vs {match_result.gallery_id}\n"
+        f"score={match_result.similarity_score:.3f} (uncalibrated) | "
+        f"matched={match_result.num_matched}/{match_result.probe_count}↔{match_result.gallery_count}"
+        f"{rot_txt} | {match_result.elapsed_ms:.1f} ms",
+        fontsize=10,
+    )
+    ax.axis("off")
     fig.tight_layout()
     return fig
