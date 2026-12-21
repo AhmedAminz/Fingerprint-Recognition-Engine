@@ -1,0 +1,179 @@
+{
+  "config_name": "default_hwj_v1",
+  "databases": {
+    "DB1_B": {
+      "converged_count": 80,
+      "count": 80,
+      "gabor_filters_applied": {
+        "max": 85.0,
+        "mean": 54.125,
+        "min": 29.0,
+        "std": 12.672
+      },
+      "mean_coherence_in_roi": {
+        "max": 0.833,
+        "mean": 0.692,
+        "min": 0.453,
+        "std": 0.09
+      },
+      "median_wavelength_px": {
+        "max": 11.0,
+        "mean": 9.178,
+        "min": 8.0,
+        "std": 0.601
+      },
+      "ridge_ratio_in_roi_pct": {
+        "max": 53.28,
+        "mean": 49.755,
+        "min": 48.23,
+        "std": 0.863
+      },
+      "roi_coverage_pct": {
+        "max": 33.92,
+        "mean": 21.408,
+        "min": 7.0,
+        "std": 5.829
+      },
+      "skeleton_pixels": {
+        "max": 11796.0,
+        "mean": 7570.163,
+        "min": 2588.0,
+        "std": 1988.654
+      },
+      "thin_iterations": {
+        "max": 20.0,
+        "mean": 6.7,
+        "min": 4.0,
+        "std": 3.362
+      },
+      "total_time_ms": {
+        "max": 918.23,
+        "mean": 514.364,
+        "min": 309.2,
+        "std": 110.191
+      },
+      "valid_freq_ratio": {
+        "max": 1.0,
+        "mean": 0.952,
+        "min": 0.706,
+        "std": 0.064
+      }
+    },
+    "DB2_B": {
+      "converged_count": 80,
+      "count": 80,
+      "gabor_filters_applied": {
+        "max": 76.0,
+        "mean": 51.163,
+        "min": 26.0,
+        "std": 11.531
+      },
+      "mean_coherence_in_roi": {
+        "max": 0.854,
+        "mean": 0.671,
+        "min": 0.34,
+        "std": 0.116
+      },
+      "median_wavelength_px": {
+        "max": 11.0,
+        "mean": 9.396,
+        "min": 8.0,
+        "std": 0.921
+      },
+      "ridge_ratio_in_roi_pct": {
+        "max": 52.08,
+        "mean": 49.191,
+        "min": 47.02,
+        "std": 0.912
+      },
+      "roi_coverage_pct": {
+        "max": 71.83,
+        "mean": 53.691,
+        "min": 29.38,
+        "std": 10.466
+      },
+      "skeleton_pixels": {
+        "max": 10858.0,
+        "mean": 7133.75,
+        "min": 3810.0,
+        "std": 1666.741
+      },
+      "thin_iterations": {
+        "max": 13.0,
+        "mean": 6.338,
+        "min": 4.0,
+        "std": 2.181
+      },
+      "total_time_ms": {
+        "max": 528.23,
+        "mean": 257.477,
+        "min": 170.54,
+        "std": 54.667
+      },
+      "valid_freq_ratio": {
+        "max": 1.0,
+        "mean": 0.906,
+        "min": 0.6,
+        "std": 0.075
+      }
+    },
+    "DB3_B": {
+      "converged_count": 80,
+      "count": 80,
+      "gabor_filters_applied": {
+        "max": 117.0,
+        "mean": 82.037,
+        "min": 43.0,
+        "std": 19.049
+      },
+      "mean_coherence_in_roi": {
+        "max": 0.801,
+        "mean": 0.714,
+        "min": 0.526,
+        "std": 0.06
+      },
+      "median_wavelength_px": {
+        "max": 10.5,
+        "mean": 8.431,
+        "min": 6.5,
+        "std": 0.958
+      },
+      "ridge_ratio_in_roi_pct": {
+        "max": 51.91,
+        "mean": 50.465,
+        "min": 49.75,
+        "std": 0.463
+      },
+      "roi_coverage_pct": {
+        "max": 68.62,
+        "mean": 50.745,
+        "min": 29.16,
+        "std": 9.709
+      },
+      "skeleton_pixels": {
+        "max": 12623.0,
+        "mean": 8951.362,
+        "min": 6191.0,
+        "std": 1557.885
+      },
+      "thin_iterations": {
+        "max": 24.0,
+        "mean": 6.85,
+        "min": 4.0,
+        "std": 2.775
+      },
+      "total_time_ms": {
+        "max": 678.28,
+        "mean": 361.839,
+        "min": 214.62,
+        "std": 78.772
+      },
+      "valid_freq_ratio": {
+        "max": 1.0,
+        "mean": 0.953,
+        "min": 0.809,
+        "std": 0.041
+      }
+    }
+  }
+}
