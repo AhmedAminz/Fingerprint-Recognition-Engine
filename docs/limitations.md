@@ -12,5 +12,10 @@
 
 ## Environment Notes
 
-- `opencv-python` and `scikit-image` are not currently installed in the `ml_dl` conda environment; they will be evaluated/installed during M1.
-- `nbconvert` is not installed; notebooks can be executed via `ipykernel` / `jupyter_client` or interactively in VS Code / Jupyter.
+- `nbconvert` is not installed; notebooks are executed via `ipykernel` / `jupyter_client` or interactively in VS Code / Jupyter.
+- Shared preprocessing uses pure NumPy/SciPy/Pillow (no `opencv-python` or `scikit-image` dependency).
+
+## Preprocessing Limitations (M1)
+
+- Default parameters (`default_hwj_v1`) are shared globally across all three sensors; very faint/dry `DB1_B` impressions still yield small ROIs (~7% coverage).
+- Block-smoothed orientation/frequency estimation can soften ridge flow near singular points (cores and deltas).

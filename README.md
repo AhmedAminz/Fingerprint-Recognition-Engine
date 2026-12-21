@@ -7,7 +7,7 @@ End-to-end fingerprint recognition system comparing a **classical minutiae-based
 | Phase | Scope | Status |
 | --- | --- | --- |
 | **M0** | Environment, dataset loader, storage, manifests, tests, exploration notebook | **Complete** |
-| **M1** | Shared preprocessing pipeline | Pending |
+| **M1** | Shared 8-stage preprocessing pipeline, caching, visualization, notebooks `02`–`03` | **Complete** |
 | **M2** | Minutiae extraction & validation | Pending |
 | **M3** | Classical matching | Pending |
 | **M4** | Verification & identification modes | Pending |
@@ -25,11 +25,11 @@ Fingerprint-Recognition-Engine/
 │   ├── processed/      # Cached preprocessing outputs (ignored by Git)
 │   ├── templates/      # Extracted templates (ignored by Git)
 │   └── manifests/      # Generated CSV manifests & validation JSON
-├── notebooks/          # Experimental notebooks (01 completed)
+├── notebooks/          # Experimental notebooks (01-03 completed)
 ├── src/
 │   ├── data/           # Dataset models, loader, manifest generator (M0)
 │   ├── storage/        # CSV, JSON, NPZ filesystem utilities (M0)
-│   ├── preprocessing/  # Shared pipeline (M1)
+│   ├── preprocessing/  # Shared 8-stage pipeline & visualization (M1)
 │   ├── classical/      # Minutiae & matcher (M2-M4)
 │   ├── deep_learning/  # Siamese CNN (M6)
 │   └── evaluation/     # Metrics & visualizations (M5)
@@ -57,5 +57,7 @@ pytest
 
 - [Architecture](docs/architecture.md)
 - [Dataset Documentation](docs/dataset_documentation.md)
+- [Preprocessing Pipeline](docs/preprocessing.md)
+- [Experiment Log](docs/experiment_log.md)
 - [Development Log](docs/development_log.md)
 - [Limitations](docs/limitations.md)

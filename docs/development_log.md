@@ -36,4 +36,38 @@ Inspect the repository, Python environment, and downloaded FVC2004 B datasets; e
 - *(followed by this documentation commit)*
 
 ### Next Phase
-**M1 — Shared Preprocessing Pipeline** (pending user approval).
+**M1 — Shared Preprocessing Pipeline** (completed below).
+
+---
+
+## M1 — Shared Preprocessing Pipeline (2026-12-22)
+
+### Objective
+Implement the modular, configurable 8-stage shared preprocessing pipeline (`src/preprocessing/`) used by both the classical and deep learning engines, validate it on synthetic and real FVC2004 B data, cache all 240 preprocessed outputs, execute notebooks `02` and `03`, and document findings.
+
+### Key Decisions & Engineering Fixes
+1. **Pure NumPy/SciPy implementation:** Avoided adding `opencv-python` or `scikit-image` so every stage remains fully transparent and free of NumPy 2.5 ABI conflicts with `torch 2.6.0+cu124`.
+2. **Precomputed 2-D `rfft2` Gabor bank:** Achieved `4.5×–7×` speedup over repeated `scipy.ndimage.convolve` with `corr = 1.000000` equivalence on masked inputs.
+3. **ROI threshold scale calibration (`672ac9d`):** Fixed `min_std_threshold` from `6.0` to `1.0` (with `std_threshold_ratio = 0.30`) after a 240-image sweep revealed the floor dominated the normalized `std = 10.0` scale and collapsed `DB2_B` ROIs as low as `1.5%`.
+4. **Full 240-image NPZ caching:** Persisted outputs under `data/processed/default_hwj_v1/<DB>/<stem>.*` (gitignored) and tracked compact summary metrics in `experiments/results/m1_preprocessing_{metrics.csv,summary.json}`.
+
+### Verification
+- `pytest` (in `ml_dl`): **60 passed, 0 failed** in `2.26s` (18 new tests in `tests/test_preprocessing.py`).
+- Full 240-image run: **240 / 240** skeletons converged (`DB1_B` 514 ms, `DB2_B` 257 ms, `DB3_B` 362 ms mean/image).
+- Executed `notebooks/02_preprocessing_experiments.ipynb` and `notebooks/03_preprocessing_visualization.ipynb` with 0 errors.
+
+### Commits
+- `219b70c` — `feat(preprocessing): add pipeline config and structured stage output models`
+- `862219c` — `feat(preprocessing): implement grayscale loading, normalization, and ROI segmentation`
+- `a977dff` — `feat(preprocessing): implement ridge orientation and frequency estimation`
+- `47fca52` — `feat(preprocessing): implement FFT-backed Gabor enhancement, binarization, and Zhang-Suen thinning`
+- `4e46db8` — `feat(preprocessing): assemble shared 8-stage pipeline and NPZ caching`
+- `6aa61de` — `feat(preprocessing): add pipeline overview and stage visualization utilities`
+- `457352e` — `test(preprocessing): validate all 8 stages, polarity invariance, and caching`
+- `672ac9d` — `fix(preprocessing): calibrate ROI threshold defaults to normalized std scale`
+- `3890162` — `chore(experiments): save M1 240-image preprocessing metrics and summary`
+- `8ec837c` — `feat(notebooks): add executed preprocessing experiments and visualization notebooks`
+- *(followed by this documentation commit)*
+
+### Next Phase
+**M2 — Minutiae Extraction & Validation** (pending user approval).

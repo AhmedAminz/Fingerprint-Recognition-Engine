@@ -1,6 +1,6 @@
 # System Architecture
 
-> **Status:** Milestone **M0** (Environment & Dataset Preparation) completed. Components marked *Planned* have directory placeholders only and are not yet implemented.
+> **Status:** Milestones **M0** and **M1** completed. Components marked *Planned* have directory placeholders only and are not yet implemented.
 
 ## High-Level Design
 
@@ -11,7 +11,7 @@ flowchart TD
     Raw["FVC2004 B Raw Images (DB1_B, DB2_B, DB3_B)"] --> Loader["src/data/ (M0 - Implemented)"]
     Loader --> Manifests["data/manifests/ CSV & JSON (M0 - Implemented)"]
     Loader --> Storage["src/storage/ CSV, JSON, NPZ (M0 - Implemented)"]
-    Loader --> Prep["src/preprocessing/ Shared Pipeline (Planned: M1)"]
+    Loader --> Prep["src/preprocessing/ Shared 8-Stage Pipeline (M1 - Implemented)"]
     Prep --> Classical["src/classical/ Minutiae & Matching (Planned: M2-M4)"]
     Prep --> DL["src/deep_learning/ Siamese CNN (Planned: M6)"]
     Classical --> Eval["src/evaluation/ Metrics & Curves (Planned: M5)"]
@@ -21,7 +21,7 @@ flowchart TD
     Eval --> App
 ```
 
-## Implemented Modules (M0)
+## Implemented Modules (M0–M1)
 
 | Module | Responsibility |
 | --- | --- |
@@ -29,6 +29,13 @@ flowchart TD
 | `src/data/loader.py` | `FVCDatasetLoader`: discovers `DB1_B`/`DB2_B`/`DB3_B` (accepting `DB1`/`DB2`/`DB3` folder aliases, excluding `DB4` and `A` subsets), parses `<finger>_<impression>`, validates readability via Pillow, computes SHA-256 hashes, and detects duplicates. |
 | `src/data/manifest.py` | CLI and API (`generate_manifests`, `load_manifest`) that exports per-database CSV manifests, a combined manifest, and `dataset_validation.json`. |
 | `src/storage/io.py` | Lightweight filesystem persistence (`save_csv`/`load_csv`, `save_json`/`load_json`, `save_npz`/`load_npz`) plus `validate_composite_id` and `composite_id_to_path` to isolate database namespaces and block path traversal. |
+| `src/preprocessing/config.py` | Immutable configuration dataclasses for all 8 preprocessing stages (`to_dict` / `from_dict`). |
+| `src/preprocessing/models.py` | `STAGE_ORDER`, `StageOutput`, and `PreprocessingResult` preserving every intermediate array, timing, and diagnostic. |
+| `src/preprocessing/normalization.py` | Stages 1–3: grayscale loading, Hong-Wan-Jain normalization, and polarity-invariant block-std ROI segmentation. |
+| `src/preprocessing/ridge_features.py` | Stages 4–5: squared-gradient orientation/coherence field and oriented x-signature ridge frequency estimation. |
+| `src/preprocessing/enhancement.py` | Stages 6–8: single-FFT quantized Gabor filter bank, binarization (`gabor_zero` / `adaptive_mean`), and vectorized Zhang-Suen thinning. |
+| `src/preprocessing/pipeline.py` | `PreprocessingPipeline` orchestrator plus composite-ID NPZ/JSON cache and config helpers. |
+| `src/preprocessing/visualization.py` | Reusable Matplotlib renderers (`render_stage_on_axis`, `plot_pipeline_overview`, `plot_stage_detail`). |
 
 ## Namespace Isolation Strategy
 
@@ -47,4 +54,4 @@ No SQL database or ORM is used. Plain filesystem directories hold raw images, ma
 - **Conda environment:** `ml_dl` (`/home/amin/miniconda3/envs/ml_dl`)
 - **Python:** 3.12.15
 - **Key preinstalled packages (verified):** `numpy 2.5.2`, `scipy 1.18.1`, `Pillow 12.3.0`, `pandas 3.0.6`, `matplotlib 3.11.2`, `scikit-learn 1.9.1`, `torch 2.6.0+cu124` (CUDA device: Quadro P2000), `streamlit 1.66.1`, `pytest 9.1.1`, `ipykernel 7.4.0`, `nbformat 5.11.1`, `reportlab 5.1.0`.
-- **Not yet installed (needed in later milestones):** `opencv-python` and `scikit-image` (will be installed when M1 preprocessing requires them).
+- **Optional external libraries:** The shared preprocessing pipeline (M1) is implemented in pure NumPy/SciPy/Pillow with no dependency on `opencv-python` or `scikit-image`.
