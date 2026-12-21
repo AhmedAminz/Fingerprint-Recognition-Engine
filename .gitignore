@@ -1,0 +1,58 @@
+# Raw datasets and large archives (never commit)
+data/raw/
+data/processed/*
+!data/processed/.gitkeep
+data/templates/*
+!data/templates/.gitkeep
+*.zip
+*.tar
+*.tar.gz
+*.tif
+*.tiff
+*.bmp
+*.png
+*.jpg
+*.jpeg
+
+# Keep experiment figures/report assets if explicitly force-added later
+!docs/assets/**/*.png
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Testing & tooling
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Model checkpoints & weights
+*.pt
+*.pth
+*.onnx
+*.ckpt
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Keep placeholder files
+!.gitkeep

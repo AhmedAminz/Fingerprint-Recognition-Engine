@@ -1,0 +1,16 @@
+# Core numerical & image I/O (used in M0+)
+numpy>=2.0
+Pillow>=10.0
+pandas>=2.2
+matplotlib>=3.8
+
+# Testing
+pytest>=8.0
+
+# Notebooks
+ipykernel>=6.0
+nbformat>=5.9
+
+# Note: Computer vision (opencv-python, scikit-image), deep learning (torch),
+# web UI (streamlit), and reporting (reportlab) dependencies will be pinned
+# here as each corresponding milestone is implemented.
