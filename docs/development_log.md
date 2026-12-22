@@ -220,4 +220,33 @@ Implement a compact shared-weight PyTorch Siamese CNN consuming exclusively shar
 - *(followed by this documentation commit)*
 
 ### Next Phase
-**M7 — Streamlit Application** (pending user approval).
+**M7 — Streamlit Application** (completed below).
+
+---
+
+## M7 — Streamlit Application (2026-12-23)
+
+### Objective
+Deliver an interactive multi-page Streamlit application (`app/Home.py`, `app/pages/recognition.py`, `app/pages/evaluation.py`) calling strictly `src/` modules and real saved experiment outputs, with no manual enrollment/registration workflow and headless smoke tests.
+
+### Push Status
+`git push origin main` succeeded (`6e9cd93..7ffbe77`), publishing all M6 commits to GitHub.
+
+### Decisions & Justifications
+1. **Session-state caching for recognition runs:** Lets users switch preprocessing detailed-inspection stages and minutiae overlays without recomputing matching.
+2. **Real validation-calibrated default threshold:** Loaded dynamically from `m5_classical_evaluation.json` (never hardcoded).
+3. **No `.pt` weights dependency in UI:** Classical runs live end-to-end; Siamese CNN results are surfaced from reproducible saved M6 `.npz` matrices and CSV summaries.
+4. **Fixed `AppTest` relative path handling (`5888c93`):** Resolved `APP_DIR` relative to `tests/test_app.py`.
+
+### Verification
+- `pytest tests/test_app.py` (in `ml_dl`): **3 passed, 0 failed** in `8.33s` (all 93 project tests passing across M0–M7).
+
+### Commits
+- `f425c92` — `feat(app): add Streamlit home page with live dataset summary`
+- `d0accd7` — `feat(app): add interactive recognition page with stage and minutiae inspection`
+- `bcb5a56` — `feat(app): add evaluation dashboard with live curves and CSV export`
+- `5888c93` — `test(app): add headless Streamlit smoke tests for all pages`
+- *(followed by this documentation commit)*
+
+### Next Phase
+**M8 — Final Validation & Universal Project Report** (pending user approval).

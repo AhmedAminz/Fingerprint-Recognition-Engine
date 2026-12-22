@@ -1,6 +1,6 @@
 # System Architecture
 
-> **Status:** Milestones **M0–M6** completed. Components marked *Planned* have directory placeholders only and are not yet implemented.
+> **Status:** Milestones **M0–M7** completed. Only **M8** (final validation & universal PDF report) remains.
 
 ## High-Level Design
 
@@ -18,12 +18,12 @@ flowchart TD
     Prep --> DL["src/deep_learning/ Siamese CNN (M6 - Implemented)"]
     Modes --> Eval["src/evaluation/ Metrics, Protocols & Plots (M5 - Implemented)"]
     DL --> Eval
-    Modes --> App["app/ Streamlit UI (Planned: M7)"]
+    Modes --> App["app/ Streamlit UI (M7 - Implemented)"]
     DL --> App
     Eval --> App
 ```
 
-## Implemented Modules (M0–M6)
+## Implemented Modules (M0–M7)
 
 | Module | Responsibility |
 | --- | --- |
@@ -55,6 +55,7 @@ flowchart TD
 | `src/deep_learning/datasets.py` | Shared-preprocessing formatter (`enhanced`/`normalized`/`skeleton`), identity-disjoint splitter, pair & triplet datasets. |
 | `src/deep_learning/training.py` | Reproducible GPU/CPU trainer with strict train/val identity-leakage guard. |
 | `src/deep_learning/inference.py` | Embedding extraction, similarity matrices, and 1:1 / 1:N embedding recognition helpers. |
+| `app/Home.py`, `app/data_utils.py`, `app/pages/{recognition,evaluation}.py` | Multi-page Streamlit UI invoking `src/` modules and saved experiment artifacts (no manual enrollment). |
 
 ## Namespace Isolation Strategy
 

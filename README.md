@@ -13,7 +13,7 @@ End-to-end fingerprint recognition system comparing a **classical minutiae-based
 | **M4** | 1:1 verification & closed/open-set 1:N identification | **Complete** |
 | **M5** | Engine-agnostic evaluation framework, full classical results, notebooks `07`–`08` | **Complete** |
 | **M6** | PyTorch Siamese CNN, ablation, matched comparison, notebooks `09`–`10` | **Complete** |
-| **M7** | Streamlit application | Pending |
+| **M7** | Interactive multi-page Streamlit application & AppTests | **Complete** |
 | **M8** | Final validation & universal report | Pending |
 
 ## Project Structure
@@ -49,8 +49,11 @@ conda activate ml_dl
 # Regenerate FVC2004 B CSV manifests and validation report
 python -m src.data.manifest
 
-# Run test suite
+# Run test suite (93 tests)
 pytest
+
+# Launch interactive Streamlit app
+streamlit run app/Home.py
 ```
 
 ## Documentation
@@ -64,6 +67,7 @@ pytest
 - [Identification (1:N)](docs/identification.md)
 - [Evaluation Framework](docs/evaluation.md)
 - [Deep Learning Engine](docs/deep_learning.md)
+- [Streamlit Application](docs/application.md)
 - [Experiment Log](docs/experiment_log.md)
 - [Development Log](docs/development_log.md)
 - [Limitations](docs/limitations.md)
