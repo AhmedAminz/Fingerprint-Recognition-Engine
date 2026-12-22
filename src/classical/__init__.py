@@ -9,6 +9,18 @@ from src.classical.matching import (
 from src.classical.matching_models import MatcherConfig, MatchPair, MatchResult, RigidTransform
 from src.classical.minutiae_extraction import compute_crossing_number_map, extract_minutiae_cn
 from src.classical.minutiae_validation import validate_minutiae
+from src.classical.recognition import (
+    aggregate_template_scores,
+    group_gallery_by_identity,
+    identify_probe,
+    verify_identity,
+)
+from src.classical.recognition_models import (
+    UNKNOWN_IDENTITY,
+    IdentificationResult,
+    IdentityCandidate,
+    VerificationResult,
+)
 from src.classical.models import (
     ExtractionConfig,
     ExtractionResult,
@@ -29,17 +41,24 @@ __all__ = [
     "ExtractionConfig",
     "ExtractionResult",
     "FingerprintTemplate",
+    "IdentificationResult",
+    "IdentityCandidate",
     "MatchPair",
     "MatchResult",
     "MatcherConfig",
     "Minutia",
     "RigidTransform",
+    "UNKNOWN_IDENTITY",
     "ValidationConfig",
     "ValidationResult",
+    "VerificationResult",
+    "aggregate_template_scores",
     "build_template",
     "compute_crossing_number_map",
     "extract_and_build_template",
     "extract_minutiae_cn",
+    "group_gallery_by_identity",
+    "identify_probe",
     "load_database_templates",
     "load_template",
     "match_baseline_centroid",
@@ -48,4 +67,5 @@ __all__ = [
     "match_templates",
     "save_template",
     "validate_minutiae",
+    "verify_identity",
 ]
