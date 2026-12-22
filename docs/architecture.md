@@ -1,6 +1,6 @@
 # System Architecture
 
-> **Status:** Milestones **M0**, **M1**, and **M2** completed. Components marked *Planned* have directory placeholders only and are not yet implemented.
+> **Status:** Milestones **M0–M3** completed. Components marked *Planned* have directory placeholders only and are not yet implemented.
 
 ## High-Level Design
 
@@ -13,16 +13,17 @@ flowchart TD
     Loader --> Storage["src/storage/ CSV, JSON, NPZ (M0 - Implemented)"]
     Loader --> Prep["src/preprocessing/ Shared 8-Stage Pipeline (M1 - Implemented)"]
     Prep --> Minutiae["src/classical/ CN Extraction, Validation & Templates (M2 - Implemented)"]
-    Minutiae --> Matcher["src/classical/ Matching & Modes (Planned: M3-M4)"]
+    Minutiae --> Matcher["src/classical/matching.py Baseline, Hough & RANSAC (M3 - Implemented)"]
+    Matcher --> Modes["src/classical/ Recognition Modes (Planned: M4)"]
     Prep --> DL["src/deep_learning/ Siamese CNN (Planned: M6)"]
-    Matcher --> Eval["src/evaluation/ Metrics & Curves (Planned: M5)"]
+    Modes --> Eval["src/evaluation/ Metrics & Curves (Planned: M5)"]
     DL --> Eval
-    Matcher --> App["app/ Streamlit UI (Planned: M7)"]
+    Modes --> App["app/ Streamlit UI (Planned: M7)"]
     DL --> App
     Eval --> App
 ```
 
-## Implemented Modules (M0–M2)
+## Implemented Modules (M0–M3)
 
 | Module | Responsibility |
 | --- | --- |
@@ -41,7 +42,9 @@ flowchart TD
 | `src/classical/minutiae_extraction.py` | Vectorized Rutovitz Crossing Number extractor with branch-traced directed orientations and quality scoring. |
 | `src/classical/minutiae_validation.py` | 8-rule false-minutiae validator recording per-reason rejection diagnostics. |
 | `src/classical/templates.py` | Template builder and composite-ID JSON persistence (`save_template`, `load_template`, `load_database_templates`). |
-| `src/classical/visualization.py` | Minutiae overlay and 4-panel validation comparison renderers. |
+| `src/classical/visualization.py` | Minutiae overlay, 4-panel validation comparison, and matched-correspondence renderers. |
+| `src/classical/matching_models.py` | `RigidTransform`, `MatcherConfig`, `MatchPair`, and `MatchResult`. |
+| `src/classical/matching.py` | Baseline centroid, Hough-voting + Kabsch SVD, and edge-seeded RANSAC matchers behind `match_templates`. |
 
 ## Namespace Isolation Strategy
 

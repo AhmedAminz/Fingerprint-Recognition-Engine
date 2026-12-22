@@ -103,4 +103,35 @@ Implement Rutovitz Crossing Number (CN) minutiae extraction, directed branch-tra
 - *(followed by notebooks `04`–`05` and this documentation commit)*
 
 ### Next Phase
-**M3 — Classical Matching Algorithm** (pending user approval).
+**M3 — Classical Matching Algorithm** (completed below).
+
+---
+
+## M3 — Classical Matching Algorithm (2026-12-22)
+
+### Objective
+Implement a translation-only baseline matcher alongside robust rotation-aware geometric matchers (Hough transform voting + Kabsch SVD refinement, and edge-seeded RANSAC + Kabsch SVD refinement), add correspondence visualizations, test transform recovery, benchmark on balanced FVC2004 B pairs, execute notebook `06`, and document findings.
+
+### Push Status
+`git push origin main` succeeded (`71fd756..0c0ee50`), publishing all M1 and M2 commits to GitHub.
+
+### Decisions & Justifications
+1. **Hough-bin voting + Kabsch SVD as default:** Achieved `0.8561` (`DB1_B`), `0.8009` (`DB2_B`), and `0.8887` (`DB3_B`) ROC-AUC with `require_same_type=true` at only `9.5–16.3 ms/pair` — **15×–20× faster** than `ransac_edge`.
+2. **Kept `ransac_edge` as comparison baseline:** Reached `0.9311` on `DB3_B` and `0.8598` on `DB1_B` (`161–336 ms/pair`).
+3. **Strict 1-to-1 greedy assignment & uncalibrated score warning:** Scores remain explicitly labeled as uncalibrated geometric similarity values in `[0, 1]`.
+
+### Verification
+- `pytest` (in `ml_dl`): **74 passed, 0 failed** in `3.61s` (7 new tests in `tests/test_matching.py`).
+- Executed `notebooks/06_matching_experiments.ipynb` end-to-end with 0 errors.
+
+### Commits
+- `1243166` — `feat(matching): add matcher config, rigid transform, and MatchResult models`
+- `b9536bc` — `feat(matching): implement baseline, Hough-voting, and edge-seeded RANSAC matchers`
+- `e8221b1` — `feat(matching): add correspondence visualization and export matchers`
+- `84c3568` — `test(matching): add transform-recovery, type-mode, and real-pair tests`
+- `5c2e865` — `chore(experiments): save M3 matcher comparison config and results`
+- `ec7941c` — `feat(notebooks): add executed classical matching experiments notebook`
+- *(followed by this documentation commit)*
+
+### Next Phase
+**M4 — Recognition Modes (Verification & Identification)** (pending user approval).

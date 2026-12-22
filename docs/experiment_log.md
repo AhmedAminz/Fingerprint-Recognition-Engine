@@ -30,3 +30,15 @@
   - Dominant rejection reason: `roi_border` (`16,728` total across 240 images), followed by `spur` (`1,520`) and `low_coherence` (`1,100`).
   - Mean extract + validate runtime: `68.7 ms` (`DB1_B`), `27.8 ms` (`DB2_B`), `35.1 ms` (`DB3_B`).
 - **Notebook artifacts:** `notebooks/04_minutiae_extraction.ipynb` and `notebooks/05_minutiae_validation.ipynb`.
+
+## M3-E1 — Classical Matcher Comparison on Balanced FVC2004 B Pairs
+- **Date:** 2026-12-22
+- **Protocol:** Gallery = impressions `1–4`, Probe = impressions `5–8`; 160 genuine + 160 sampled impostor pairs per DB (`seed=42`).
+- **Config:** `experiments/configs/matcher_default.json` (`hough_alignment`, `require_same_type=true`).
+- **Outputs:** `experiments/results/m3_matcher_comparison.{csv,json}`, `experiments/results/m3_balanced_pair_scores.csv`.
+- **Exploratory ROC-AUC (mean ms/pair):**
+  - `DB1_B`: `centroid=0.6611` (`0.2 ms`), `hough_soft=0.8269` (`11.2 ms`), `hough_strict=0.8561` (`10.3 ms`), `ransac_soft=0.8598` (`182.4 ms`).
+  - `DB2_B`: `centroid=0.5676` (`0.2 ms`), `hough_soft=0.7977` (`11.7 ms`), `hough_strict=0.8009` (`9.5 ms`), `ransac_soft=0.7721` (`161.0 ms`).
+  - `DB3_B`: `centroid=0.6590` (`0.3 ms`), `hough_soft=0.8954` (`17.8 ms`), `hough_strict=0.8887` (`16.3 ms`), `ransac_soft=0.9311` (`335.5 ms`).
+- **Decision:** Selected `hough_alignment` with `require_same_type=true` as default (strongest speed-accuracy balance; **15×–20× faster** than `ransac_edge`).
+- **Notebook artifact:** `notebooks/06_matching_experiments.ipynb`.

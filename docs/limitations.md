@@ -24,3 +24,9 @@
 
 - At least one low-contrast/partial `DB2_B` template yields only **4 validated minutiae**, leaving very few geometric correspondences for classical matching.
 - Bifurcations outnumber endings (~60% vs ~40%), likely due to occasional ridge bridging during enhancement/thinning.
+
+## Classical Matching Limitations (M3)
+
+- Rigid transforms `(Δθ, tx, ty)` cannot compensate for non-linear elastic skin distortion present in FVC2004 impressions.
+- `max_rotation_deg = 45°` rejects extreme finger rotations beyond `±45°`.
+- Similarity scores are uncalibrated geometric values in `[0, 1]`, not probabilities.
