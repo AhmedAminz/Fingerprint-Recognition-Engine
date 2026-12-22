@@ -1,0 +1,6 @@
+config,representation,loss_type,similarity_metric,mean_pair_auc,mean_pair_eer_pct,mean_agg_auc,mean_agg_eer_pct,mean_rank1_pct,mean_infer_ms,train_sec_2folds
+enhanced_contrastive_cosine,enhanced,contrastive,cosine,0.8601,21.88,0.9134,17.5,77.5,0.515,77.4
+normalized_contrastive_cosine,normalized,contrastive,cosine,0.7591,30.0,0.7775,28.12,60.0,0.482,76.4
+skeleton_contrastive_cosine,skeleton,contrastive,cosine,0.9476,11.88,0.9697,6.88,82.5,0.483,75.7
+enhanced_triplet_cosine,enhanced,triplet,cosine,0.8799,17.5,0.9069,15.62,77.5,0.485,115.8
+enhanced_contrastive_euclidean,enhanced,contrastive,euclidean,0.8669,23.12,0.917,13.75,75.0,0.486,77.4

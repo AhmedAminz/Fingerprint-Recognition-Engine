@@ -1,0 +1,17 @@
+{
+  "base_channels": 32,
+  "batch_size": 32,
+  "dropout": 0.2,
+  "embedding_dim": 64,
+  "epochs": 20,
+  "image_size": 128,
+  "input_representation": "skeleton",
+  "learning_rate": 0.001,
+  "loss_type": "contrastive",
+  "margin": 0.5,
+  "normalize_embeddings": true,
+  "pairs_per_epoch": 320,
+  "seed": 42,
+  "similarity_metric": "cosine",
+  "weight_decay": 0.0001
+}
