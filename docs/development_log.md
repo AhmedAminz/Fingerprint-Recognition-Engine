@@ -249,4 +249,26 @@ Deliver an interactive multi-page Streamlit application (`app/Home.py`, `app/pag
 - *(followed by this documentation commit)*
 
 ### Next Phase
-**M8 — Final Validation & Universal Project Report** (pending user approval).
+**M8 — Final Validation & Universal Project Report** (completed below).
+
+---
+
+## M8 — Final Validation & Universal Project Report (2026-12-23)
+
+### Objective
+Perform full end-to-end validation, update `requirements.txt` to match the final verified stack, generate reproducible high-DPI figures directly from saved artifacts, author the 25-section consolidated Markdown report (`docs/PROJECT_REPORT.md`), and compile a professionally formatted PDF (`docs/Fingerprint_Recognition_System_Report.pdf`).
+
+### Push Status
+`git push origin main` succeeded (`7ffbe77..25d840e`), publishing all M7 commits to GitHub.
+
+### Verification
+- Full test suite (`pytest` in `ml_dl`): **93 passed, 0 failed** in `14.40s`.
+- All **10/10 Jupyter notebooks** executed cleanly with saved outputs.
+- `python -m src.evaluation.build_report` generated **15 real high-DPI PNG figures** and compiled a **13-page A4 PDF** (`4.0 MB`).
+
+### Commits
+- `314afa8` — `chore: update requirements.txt for complete verified stack`
+- *(followed by `build_report.py`, report assets/markdown/PDF, and this final docs commit)*
+
+### Project Status
+**All milestones M0–M8 complete.**

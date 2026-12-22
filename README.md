@@ -14,7 +14,7 @@ End-to-end fingerprint recognition system comparing a **classical minutiae-based
 | **M5** | Engine-agnostic evaluation framework, full classical results, notebooks `07`–`08` | **Complete** |
 | **M6** | PyTorch Siamese CNN, ablation, matched comparison, notebooks `09`–`10` | **Complete** |
 | **M7** | Interactive multi-page Streamlit application & AppTests | **Complete** |
-| **M8** | Final validation & universal report | Pending |
+| **M8** | Final validation, 25-section report & compiled PDF | **Complete** |
 
 ## Project Structure
 
@@ -54,10 +54,15 @@ pytest
 
 # Launch interactive Streamlit app
 streamlit run app/Home.py
+
+# Regenerate all 15 report figures and the 13-page PDF report
+python -m src.evaluation.build_report
 ```
 
 ## Documentation
 
+- [Universal Project Report (Markdown)](docs/PROJECT_REPORT.md)
+- [Universal Project Report (PDF)](docs/Fingerprint_Recognition_System_Report.pdf)
 - [Architecture](docs/architecture.md)
 - [Dataset Documentation](docs/dataset_documentation.md)
 - [Preprocessing Pipeline](docs/preprocessing.md)
