@@ -36,3 +36,9 @@
 - With `10` identities per database, random guessing already achieves **Rank-5 = 50%**.
 - Validation thresholds tuned for 1:1 EER are not optimal for 1:N open-set Unknown rejection (taking `max` over multiple enrolled impostor identities increases FPIR).
 - `TAR@FAR=1%` and low-FAR operating points have coarse quantization because each database split contains limited impostor pairs.
+
+## Deep Learning Limitations (M6)
+
+- Only `5` training identities exist per within-DB fold (`20` in cross-DB `DB1_B+DB2_B → DB3_B`), far below typical biometric metric-learning datasets.
+- Cross-sensor domain shift causes sharp degradation (`DB3_B` zero-shot `pair AUC = 0.7167`, `Rank-1 = 42.5%`).
+- Training uses CPU-side `scipy.ndimage.rotate` augmentation; GPU-side tensor transforms would reduce training time substantially.

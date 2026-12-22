@@ -54,3 +54,13 @@
   - `DB3_B`: Forward `7.50%` / `0.9871` / `92.5%`; Reversed `3.89%` / `0.9952` / `97.5%`.
 - **Key finding:** Multi-template `max` cuts EER by 2×–5× over single-pair matching (`20.0%–27.5%`); 1:1-calibrated thresholds leave open-set FPIR elevated (`5%–70%`) under 1:N max-over-gallery scoring.
 - **Notebook artifacts:** `notebooks/07_verification_evaluation.ipynb` and `notebooks/08_identification_evaluation.ipynb`.
+
+## M6-E1 — Siamese CNN Ablation, 3-DB Identity-Disjoint CV & Cross-DB Transfer
+- **Date:** 2026-12-22
+- **Hardware:** NVIDIA Quadro P2000 GPU (`torch 2.6.0+cu124`).
+- **Configs:** `experiments/configs/siamese_default.json` (`enhanced`), `experiments/configs/siamese_skeleton_best.json` (`skeleton`).
+- **Outputs:** `experiments/results/m6_db3_ablation.csv`, `m6_matched_fold_comparison.csv`, `m6_skeleton_vs_classical.csv`, `m6_deep_learning_summary.json`, unseen-test `.npz` matrices.
+- **DB3_B Ablation (pair AUC / EER):** `skeleton_contrastive_cosine` `0.9476 / 11.88%` > `enhanced_triplet_cosine` `0.8799 / 17.50%` > `enhanced_contrastive_euclidean` `0.8669 / 23.12%` > `enhanced_contrastive_cosine` `0.8601 / 21.88%` > `normalized_contrastive_cosine` `0.7591 / 30.00%`.
+- **Follow-up 3-DB validation:** `skeleton` beat `enhanced` on all 3 databases (`DB1_B`: `0.770 → 0.832`, `DB2_B`: `0.647 → 0.681`, `DB3_B`: `0.825 → 0.948` pair AUC). Classical minutiae still led overall in multi-template AUC and Rank-1 (`87.5%–97.5%` vs `37.5%–85.0%`).
+- **Cross-DB zero-shot (`DB1_B+DB2_B → DB3_B`, `enhanced`):** `pair AUC = 0.7167`, `EER = 34.17%`, `Rank-1 = 42.5%`.
+- **Notebook artifacts:** `notebooks/09_deep_learning_experiments.ipynb` and `notebooks/10_classical_vs_deep_learning.ipynb`.

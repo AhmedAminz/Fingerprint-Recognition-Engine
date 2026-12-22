@@ -192,4 +192,32 @@ Build an engine-agnostic verification and identification evaluation framework wi
 - *(followed by this documentation commit)*
 
 ### Next Phase
-**M6 — Deep Learning Engine (PyTorch Siamese CNN)** (pending user approval).
+**M6 — Deep Learning Engine (PyTorch Siamese CNN)** (completed below).
+
+---
+
+## M6 — Deep Learning Engine (2026-12-22)
+
+### Objective
+Implement a compact shared-weight PyTorch Siamese CNN consuming exclusively shared M1 preprocessing outputs, enforce strict identity-level train/test separation, compare input representations (`enhanced`, `normalized`, `skeleton`), losses (`contrastive`, `triplet`), and similarity metrics (`cosine`, `euclidean`), benchmark against the classical engine on matched unseen folds, execute notebooks `09` and `10`, and document findings.
+
+### Decisions & Justifications
+1. **Shared preprocessing inputs + ROI framing only:** No separate DL enhancement pipeline.
+2. **2-fold identity-disjoint CV (`{101–105} ↔ {106–110}`):** Ensures every identity is evaluated strictly out-of-sample with zero identity leakage.
+3. **3-DB follow-up on `skeleton`:** After `skeleton` outperformed `enhanced` on `DB3_B` (`0.9476` vs `0.8601`), we ran `skeleton` across `DB1_B` and `DB2_B` too — confirming consistent improvement on all 3 databases.
+
+### Verification
+- `pytest` (in `ml_dl`): **90 passed, 0 failed** in `8.00s` (5 new test functions in `tests/test_deep_learning.py`).
+- Executed `notebooks/09_deep_learning_experiments.ipynb` and `notebooks/10_classical_vs_deep_learning.ipynb` with 0 errors.
+
+### Commits
+- `caf96eb` — `feat(deep_learning): add Siamese CNN backbone and metric-learning losses`
+- `1cefd02` — `feat(deep_learning): add shared-preprocessing dataset and pair/triplet samplers`
+- `31f5fae` — `feat(deep_learning): add reproducible trainer and embedding inference helpers`
+- `c3b0a04` — `test(deep_learning): add Siamese model, loss, leakage-guard, and integration tests`
+- `8c55820` — `chore(experiments): save M6 Siamese ablation, skeleton CV, and cross-DB results`
+- `50c8afc` — `feat(notebooks): add executed deep learning and comparison notebooks`
+- *(followed by this documentation commit)*
+
+### Next Phase
+**M7 — Streamlit Application** (pending user approval).

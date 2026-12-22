@@ -1,6 +1,6 @@
 # System Architecture
 
-> **Status:** Milestones **M0–M5** completed. Components marked *Planned* have directory placeholders only and are not yet implemented.
+> **Status:** Milestones **M0–M6** completed. Components marked *Planned* have directory placeholders only and are not yet implemented.
 
 ## High-Level Design
 
@@ -15,7 +15,7 @@ flowchart TD
     Prep --> Minutiae["src/classical/ CN Extraction, Validation & Templates (M2 - Implemented)"]
     Minutiae --> Matcher["src/classical/matching.py Baseline, Hough & RANSAC (M3 - Implemented)"]
     Matcher --> Modes["src/classical/recognition.py 1:1 & 1:N Modes (M4 - Implemented)"]
-    Prep --> DL["src/deep_learning/ Siamese CNN (Planned: M6)"]
+    Prep --> DL["src/deep_learning/ Siamese CNN (M6 - Implemented)"]
     Modes --> Eval["src/evaluation/ Metrics, Protocols & Plots (M5 - Implemented)"]
     DL --> Eval
     Modes --> App["app/ Streamlit UI (Planned: M7)"]
@@ -23,7 +23,7 @@ flowchart TD
     Eval --> App
 ```
 
-## Implemented Modules (M0–M5)
+## Implemented Modules (M0–M6)
 
 | Module | Responsibility |
 | --- | --- |
@@ -51,6 +51,10 @@ flowchart TD
 | `src/evaluation/identification.py` | Closed-set Rank-1/Rank-5/CMC (with small-gallery baseline note) and open-set FPIR/FNIR metrics. |
 | `src/evaluation/protocols.py` | Leakage-free forward/reversed FVC2004 B split evaluator and rotating leave-2-out open-set protocol. |
 | `src/evaluation/plots.py` | Reusable ROC, DET, FAR/FRR/EER, score distribution, CMC, open-set, and timing plots. |
+| `src/deep_learning/models.py` | Compact shared-weight `SiameseNetwork`, `ContrastiveLoss`, `TripletLoss`, and similarity metrics. |
+| `src/deep_learning/datasets.py` | Shared-preprocessing formatter (`enhanced`/`normalized`/`skeleton`), identity-disjoint splitter, pair & triplet datasets. |
+| `src/deep_learning/training.py` | Reproducible GPU/CPU trainer with strict train/val identity-leakage guard. |
+| `src/deep_learning/inference.py` | Embedding extraction, similarity matrices, and 1:1 / 1:N embedding recognition helpers. |
 
 ## Namespace Isolation Strategy
 
