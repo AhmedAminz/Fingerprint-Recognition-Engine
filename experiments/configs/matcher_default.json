@@ -1,0 +1,21 @@
+{
+  "default_method": "hough_alignment",
+  "matcher": {
+    "angle_tol_deg": 20.0,
+    "dist_tol": 15.0,
+    "hough_angle_bin_deg": 6.0,
+    "hough_top_k": 16,
+    "hough_trans_bin_px": 12.0,
+    "max_rotation_deg": 45.0,
+    "ransac_edge_angle_tol_deg": 18.0,
+    "ransac_edge_len_max": 160.0,
+    "ransac_edge_len_min": 18.0,
+    "ransac_edge_len_tol": 10.0,
+    "ransac_max_iterations": 250,
+    "refine_iterations": 3,
+    "require_same_type": true,
+    "score_mode": "geom_mean",
+    "seed": 42,
+    "type_mismatch_weight": 0.7
+  }
+}
