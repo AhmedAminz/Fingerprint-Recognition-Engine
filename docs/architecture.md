@@ -1,6 +1,6 @@
 # System Architecture
 
-> **Status:** Milestones **M0–M4** completed. Components marked *Planned* have directory placeholders only and are not yet implemented.
+> **Status:** Milestones **M0–M5** completed. Components marked *Planned* have directory placeholders only and are not yet implemented.
 
 ## High-Level Design
 
@@ -16,14 +16,14 @@ flowchart TD
     Minutiae --> Matcher["src/classical/matching.py Baseline, Hough & RANSAC (M3 - Implemented)"]
     Matcher --> Modes["src/classical/recognition.py 1:1 & 1:N Modes (M4 - Implemented)"]
     Prep --> DL["src/deep_learning/ Siamese CNN (Planned: M6)"]
-    Modes --> Eval["src/evaluation/ Metrics & Curves (Planned: M5)"]
+    Modes --> Eval["src/evaluation/ Metrics, Protocols & Plots (M5 - Implemented)"]
     DL --> Eval
     Modes --> App["app/ Streamlit UI (Planned: M7)"]
     DL --> App
     Eval --> App
 ```
 
-## Implemented Modules (M0–M4)
+## Implemented Modules (M0–M5)
 
 | Module | Responsibility |
 | --- | --- |
@@ -47,6 +47,10 @@ flowchart TD
 | `src/classical/matching.py` | Baseline centroid, Hough-voting + Kabsch SVD, and edge-seeded RANSAC matchers behind `match_templates`. |
 | `src/classical/recognition_models.py` | `VerificationResult`, `IdentityCandidate`, `IdentificationResult`, and `UNKNOWN_IDENTITY`. |
 | `src/classical/recognition.py` | 1:1 verification and closed/open-set 1:N identification with multi-template aggregation and namespace guards. |
+| `src/evaluation/verification.py` | Engine-agnostic FAR/FRR sweep, linear-interpolation EER, ROC-AUC, TAR@FAR, and validation calibration. |
+| `src/evaluation/identification.py` | Closed-set Rank-1/Rank-5/CMC (with small-gallery baseline note) and open-set FPIR/FNIR metrics. |
+| `src/evaluation/protocols.py` | Leakage-free forward/reversed FVC2004 B split evaluator and rotating leave-2-out open-set protocol. |
+| `src/evaluation/plots.py` | Reusable ROC, DET, FAR/FRR/EER, score distribution, CMC, open-set, and timing plots. |
 
 ## Namespace Isolation Strategy
 

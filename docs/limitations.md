@@ -30,3 +30,9 @@
 - Rigid transforms `(Δθ, tx, ty)` cannot compensate for non-linear elastic skin distortion present in FVC2004 impressions.
 - `max_rotation_deg = 45°` rejects extreme finger rotations beyond `±45°`.
 - Similarity scores are uncalibrated geometric values in `[0, 1]`, not probabilities.
+
+## Evaluation Limitations (M5)
+
+- With `10` identities per database, random guessing already achieves **Rank-5 = 50%**.
+- Validation thresholds tuned for 1:1 EER are not optimal for 1:N open-set Unknown rejection (taking `max` over multiple enrolled impostor identities increases FPIR).
+- `TAR@FAR=1%` and low-FAR operating points have coarse quantization because each database split contains limited impostor pairs.

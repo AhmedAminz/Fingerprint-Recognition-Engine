@@ -11,7 +11,7 @@ End-to-end fingerprint recognition system comparing a **classical minutiae-based
 | **M2** | CN minutiae extraction, multi-rule validation, templates, notebooks `04`–`05` | **Complete** |
 | **M3** | Baseline, Hough-voting, and RANSAC classical matchers, notebook `06` | **Complete** |
 | **M4** | 1:1 verification & closed/open-set 1:N identification | **Complete** |
-| **M5** | Evaluation framework | Pending |
+| **M5** | Engine-agnostic evaluation framework, full classical results, notebooks `07`–`08` | **Complete** |
 | **M6** | Deep learning engine (Siamese CNN) | Pending |
 | **M7** | Streamlit application | Pending |
 | **M8** | Final validation & universal report | Pending |
@@ -25,14 +25,14 @@ Fingerprint-Recognition-Engine/
 │   ├── processed/      # Cached preprocessing outputs (ignored by Git)
 │   ├── templates/      # Extracted templates (ignored by Git)
 │   └── manifests/      # Generated CSV manifests & validation JSON
-├── notebooks/          # Experimental notebooks (01-06 completed)
+├── notebooks/          # Experimental notebooks (01-08 completed)
 ├── src/
 │   ├── data/           # Dataset models, loader, manifest generator (M0)
 │   ├── storage/        # CSV, JSON, NPZ filesystem utilities (M0)
 │   ├── preprocessing/  # Shared 8-stage pipeline & visualization (M1)
 │   ├── classical/      # CN extraction, validation, templates (M2); matchers (M3); modes (M4)
 │   ├── deep_learning/  # Siamese CNN (M6)
-│   └── evaluation/     # Metrics & visualizations (M5)
+│   └── evaluation/     # Verification, identification, protocols & plots (M5)
 ├── app/                # Streamlit UI (M7)
 ├── experiments/        # Configs & saved results
 ├── tests/              # Unit & integration test suite
@@ -62,6 +62,7 @@ pytest
 - [Classical Matching](docs/matching.md)
 - [Verification (1:1)](docs/verification.md)
 - [Identification (1:N)](docs/identification.md)
+- [Evaluation Framework](docs/evaluation.md)
 - [Experiment Log](docs/experiment_log.md)
 - [Development Log](docs/development_log.md)
 - [Limitations](docs/limitations.md)

@@ -161,4 +161,35 @@ Implement 1:1 verification (multi-template aggregation) and 1:N identification (
 - *(followed by this documentation commit)*
 
 ### Next Phase
-**M5 — Evaluation Framework** (pending user approval).
+**M5 — Evaluation Framework** (completed below).
+
+---
+
+## M5 — Evaluation Framework (2026-12-22)
+
+### Objective
+Build an engine-agnostic verification and identification evaluation framework with numerical EER interpolation, leakage-free validation-to-test threshold calibration, rotating open-set FPIR/FNIR evaluation, reusable plots, full 80×80 classical score matrices, executed notebooks `07` and `08`, tests, and documentation.
+
+### Note on Git Push
+`git push origin main` for M4 hit a transient DNS error (`Could not resolve host: github.com`); will retry below.
+
+### Decisions & Justifications
+1. **Leakage-free gallery calibration:** Internal gallery-vs-gallery off-diagonal comparisons calibrate the threshold without touching test probes.
+2. **Stored full 80×80 score matrices (`~27 KB` each):** Enables exact reproducible forward/reversed splits, open-set folds, and reuse in M7 Streamlit & M8 reporting.
+3. **5-fold leave-2-identities-out open-set protocol:** Evaluates Unknown rejection symmetrically across all 10 identities per database.
+
+### Verification
+- `pytest` (in `ml_dl`): **85 passed, 0 failed** in `5.31s` (6 new controlled-case tests in `tests/test_evaluation.py`).
+- Executed `notebooks/07_verification_evaluation.ipynb` and `notebooks/08_identification_evaluation.ipynb` with 0 errors.
+
+### Commits
+- `784eede` — `feat(evaluation): add verification metrics with numerical EER interpolation`
+- `434c8b5` — `feat(evaluation): add closed-set CMC and open-set FPIR/FNIR metrics`
+- `1100b3d` — `feat(evaluation): add leakage-free FVC2004 B protocols and evaluation plots`
+- `b40f9b3` — `test(evaluation): validate EER interpolation, CMC, open-set, and plots`
+- `77b299b` — `chore(experiments): save full 80x80 classical score matrices and M5 metrics`
+- `99c6dbb` — `feat(notebooks): add executed verification and identification evaluation notebooks`
+- *(followed by this documentation commit)*
+
+### Next Phase
+**M6 — Deep Learning Engine (PyTorch Siamese CNN)** (pending user approval).

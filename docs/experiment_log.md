@@ -42,3 +42,15 @@
   - `DB3_B`: `centroid=0.6590` (`0.3 ms`), `hough_soft=0.8954` (`17.8 ms`), `hough_strict=0.8887` (`16.3 ms`), `ransac_soft=0.9311` (`335.5 ms`).
 - **Decision:** Selected `hough_alignment` with `require_same_type=true` as default (strongest speed-accuracy balance; **15×–20× faster** than `ransac_edge`).
 - **Notebook artifact:** `notebooks/06_matching_experiments.ipynb`.
+
+## M5-E1 — Full 80×80 Classical Verification & Identification Evaluation
+- **Date:** 2026-12-22
+- **Engine:** Classical `hough_alignment` (`require_same_type=true`, `experiments/configs/matcher_default.json`).
+- **Protocols:** Forward (`1–4 → 5–8`) and reversed (`5–8 → 1–4`), leakage-free gallery-calibrated validation thresholds, 5-fold rotating leave-2-out open-set identification.
+- **Outputs:** `experiments/results/classical_scores_{DB1_B,DB2_B,DB3_B}.npz`, `experiments/results/m5_classical_evaluation.{csv,json}` (`m5_classical_evaluation_summary.csv`).
+- **Results (aggregated `max` EER / AUC / Rank-1):**
+  - `DB1_B`: Forward `7.78%` / `0.9677` / `90.0%`; Reversed `10.28%` / `0.9477` / `85.0%`.
+  - `DB2_B`: Forward `14.44%` / `0.9518` / `80.0%`; Reversed `15.56%` / `0.9378` / `80.0%`.
+  - `DB3_B`: Forward `7.50%` / `0.9871` / `92.5%`; Reversed `3.89%` / `0.9952` / `97.5%`.
+- **Key finding:** Multi-template `max` cuts EER by 2×–5× over single-pair matching (`20.0%–27.5%`); 1:1-calibrated thresholds leave open-set FPIR elevated (`5%–70%`) under 1:N max-over-gallery scoring.
+- **Notebook artifacts:** `notebooks/07_verification_evaluation.ipynb` and `notebooks/08_identification_evaluation.ipynb`.
