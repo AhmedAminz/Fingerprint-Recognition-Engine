@@ -1,0 +1,7 @@
+engine,database_name,protocol,pair_eer_pct,pair_auc,pair_val_thr,pair_test_far_pct,pair_test_frr_pct,pair_tar_at_far_005,agg_eer_pct,agg_auc,rank1_pct,rank5_pct,open_fpir_cal_pct,open_fnir_cal_pct,mean_pair_ms,mean_search_ms
+classical_hough_strict,DB1_B,forward_1to4_5to8,23.75,0.8281,0.1389,23.19,23.75,53.12,7.78,0.9677,90.0,100.0,62.5,9.38,8.15,326.1
+classical_hough_strict,DB1_B,reversed_5to8_1to4,23.75,0.8281,0.1352,27.01,22.5,53.12,10.28,0.9477,85.0,95.0,30.0,20.0,8.15,326.1
+classical_hough_strict,DB2_B,forward_1to4_5to8,27.5,0.8093,0.1333,25.42,28.75,50.62,14.44,0.9518,80.0,100.0,47.5,26.88,7.63,305.1
+classical_hough_strict,DB2_B,reversed_5to8_1to4,27.5,0.8093,0.1318,27.36,27.5,50.62,15.56,0.9378,80.0,95.0,70.0,17.5,7.63,305.1
+classical_hough_strict,DB3_B,forward_1to4_5to8,20.0,0.8806,0.1667,10.35,25.0,70.62,7.5,0.9871,92.5,100.0,5.0,27.5,14.37,574.9
+classical_hough_strict,DB3_B,reversed_5to8_1to4,20.0,0.8806,0.1542,18.96,20.0,70.62,3.89,0.9952,97.5,100.0,57.5,1.88,14.37,574.9

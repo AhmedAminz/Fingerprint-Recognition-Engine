@@ -1,0 +1,768 @@
+{
+  "databases": {
+    "DB1_B": {
+      "mean_pair_time_ms": 8.153,
+      "protocols": {
+        "forward_1to4_5to8": {
+          "aggregation": "max",
+          "closed_set": {
+            "cmc": [
+              0.9,
+              0.95,
+              0.95,
+              0.975,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "gallery_size": 10,
+            "mean_search_time_ms": 326.1118,
+            "num_probes": 40,
+            "rank1": 0.9,
+            "rank1_pct": 90.0,
+            "rank5": 1.0,
+            "rank5_note": "With gallery_size=10, random guessing yields Rank-5=50.0%.",
+            "rank5_pct": 100.0,
+            "rank5_random_baseline": 0.5
+          },
+          "gallery_imps": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "open_set": {
+            "calibrated_operating_point": {
+              "fnir": 0.09375,
+              "fpir": 0.625,
+              "threshold": 0.176793
+            },
+            "fnir_at_fpir": {
+              "fnir_at_fpir_0.05": 0.325,
+              "fnir_at_fpir_0.1": 0.21875,
+              "fnir_at_fpir_0.2": 0.16875
+            },
+            "gallery_size": 8,
+            "num_known_probes": 160,
+            "num_unknown_probes": 40
+          },
+          "probe_imps": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "verification_aggregated": {
+            "calibrated_operating_point": {
+              "far": 0.138889,
+              "frr": 0.05,
+              "tar": 0.95,
+              "threshold": 0.176793
+            },
+            "eer": 0.077778,
+            "eer_pct": 7.78,
+            "eer_threshold": 0.190522,
+            "genuine_summary": {
+              "count": 40,
+              "max": 0.470871,
+              "mean": 0.276656,
+              "median": 0.266747,
+              "min": 0.142354,
+              "std": 0.074108
+            },
+            "impostor_summary": {
+              "count": 360,
+              "max": 0.248069,
+              "mean": 0.148371,
+              "median": 0.145579,
+              "min": 0.082169,
+              "std": 0.026963
+            },
+            "mean_time_ms": 326.1118,
+            "roc_auc": 0.967674,
+            "tar_at_far": {
+              "tar_at_far_0.01": 0.725,
+              "tar_at_far_0.05": 0.875,
+              "tar_at_far_0.1": 0.925
+            }
+          },
+          "verification_pairwise": {
+            "calibrated_operating_point": {
+              "far": 0.231944,
+              "frr": 0.2375,
+              "tar": 0.7625,
+              "threshold": 0.138881
+            },
+            "eer": 0.2375,
+            "eer_pct": 23.75,
+            "eer_threshold": 0.138409,
+            "genuine_summary": {
+              "count": 160,
+              "max": 0.470871,
+              "mean": 0.196889,
+              "median": 0.183269,
+              "min": 0.06455,
+              "std": 0.079186
+            },
+            "impostor_summary": {
+              "count": 1440,
+              "max": 0.248069,
+              "mean": 0.11855,
+              "median": 0.11598,
+              "min": 0.032791,
+              "std": 0.030944
+            },
+            "mean_time_ms": 8.1528,
+            "roc_auc": 0.828069,
+            "tar_at_far": {
+              "tar_at_far_0.01": 0.4125,
+              "tar_at_far_0.05": 0.53125,
+              "tar_at_far_0.1": 0.60625
+            }
+          }
+        },
+        "reversed_5to8_1to4": {
+          "aggregation": "max",
+          "closed_set": {
+            "cmc": [
+              0.85,
+              0.875,
+              0.875,
+              0.925,
+              0.95,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "gallery_size": 10,
+            "mean_search_time_ms": 326.1118,
+            "num_probes": 40,
+            "rank1": 0.85,
+            "rank1_pct": 85.0,
+            "rank5": 0.95,
+            "rank5_note": "With gallery_size=10, random guessing yields Rank-5=50.0%.",
+            "rank5_pct": 95.0,
+            "rank5_random_baseline": 0.5
+          },
+          "gallery_imps": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "open_set": {
+            "calibrated_operating_point": {
+              "fnir": 0.2,
+              "fpir": 0.3,
+              "threshold": 0.199156
+            },
+            "fnir_at_fpir": {
+              "fnir_at_fpir_0.05": 0.375,
+              "fnir_at_fpir_0.1": 0.3,
+              "fnir_at_fpir_0.2": 0.25
+            },
+            "gallery_size": 8,
+            "num_known_probes": 160,
+            "num_unknown_probes": 40
+          },
+          "probe_imps": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "verification_aggregated": {
+            "calibrated_operating_point": {
+              "far": 0.047222,
+              "frr": 0.175,
+              "tar": 0.825,
+              "threshold": 0.199156
+            },
+            "eer": 0.102778,
+            "eer_pct": 10.28,
+            "eer_threshold": 0.180181,
+            "genuine_summary": {
+              "count": 40,
+              "max": 0.470871,
+              "mean": 0.267471,
+              "median": 0.251461,
+              "min": 0.136558,
+              "std": 0.078109
+            },
+            "impostor_summary": {
+              "count": 360,
+              "max": 0.248069,
+              "mean": 0.147961,
+              "median": 0.144778,
+              "min": 0.082385,
+              "std": 0.027368
+            },
+            "mean_time_ms": 326.1118,
+            "roc_auc": 0.947708,
+            "tar_at_far": {
+              "tar_at_far_0.01": 0.625,
+              "tar_at_far_0.05": 0.825,
+              "tar_at_far_0.1": 0.875
+            }
+          },
+          "verification_pairwise": {
+            "calibrated_operating_point": {
+              "far": 0.270139,
+              "frr": 0.225,
+              "tar": 0.775,
+              "threshold": 0.135185
+            },
+            "eer": 0.2375,
+            "eer_pct": 23.75,
+            "eer_threshold": 0.138409,
+            "genuine_summary": {
+              "count": 160,
+              "max": 0.470871,
+              "mean": 0.196889,
+              "median": 0.183269,
+              "min": 0.06455,
+              "std": 0.079186
+            },
+            "impostor_summary": {
+              "count": 1440,
+              "max": 0.248069,
+              "mean": 0.11855,
+              "median": 0.11598,
+              "min": 0.032791,
+              "std": 0.030944
+            },
+            "mean_time_ms": 8.1528,
+            "roc_auc": 0.828069,
+            "tar_at_far": {
+              "tar_at_far_0.01": 0.4125,
+              "tar_at_far_0.05": 0.53125,
+              "tar_at_far_0.1": 0.60625
+            }
+          }
+        }
+      },
+      "total_matrix_sec": 25.87
+    },
+    "DB2_B": {
+      "mean_pair_time_ms": 7.626,
+      "protocols": {
+        "forward_1to4_5to8": {
+          "aggregation": "max",
+          "closed_set": {
+            "cmc": [
+              0.8,
+              0.875,
+              0.95,
+              0.975,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "gallery_size": 10,
+            "mean_search_time_ms": 305.0519,
+            "num_probes": 40,
+            "rank1": 0.8,
+            "rank1_pct": 80.0,
+            "rank5": 1.0,
+            "rank5_note": "With gallery_size=10, random guessing yields Rank-5=50.0%.",
+            "rank5_pct": 100.0,
+            "rank5_random_baseline": 0.5
+          },
+          "gallery_imps": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "open_set": {
+            "calibrated_operating_point": {
+              "fnir": 0.26875,
+              "fpir": 0.475,
+              "threshold": 0.18295
+            },
+            "fnir_at_fpir": {
+              "fnir_at_fpir_0.05": 0.41875,
+              "fnir_at_fpir_0.1": 0.36875,
+              "fnir_at_fpir_0.2": 0.26875
+            },
+            "gallery_size": 8,
+            "num_known_probes": 160,
+            "num_unknown_probes": 40
+          },
+          "probe_imps": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "verification_aggregated": {
+            "calibrated_operating_point": {
+              "far": 0.105556,
+              "frr": 0.225,
+              "tar": 0.775,
+              "threshold": 0.18295
+            },
+            "eer": 0.144444,
+            "eer_pct": 14.44,
+            "eer_threshold": 0.176155,
+            "genuine_summary": {
+              "count": 40,
+              "max": 0.527046,
+              "mean": 0.278159,
+              "median": 0.264663,
+              "min": 0.146119,
+              "std": 0.096321
+            },
+            "impostor_summary": {
+              "count": 360,
+              "max": 0.294174,
+              "mean": 0.146282,
+              "median": 0.141976,
+              "min": 0.083462,
+              "std": 0.028789
+            },
+            "mean_time_ms": 305.0519,
+            "roc_auc": 0.95184,
+            "tar_at_far": {
+              "tar_at_far_0.01": 0.6,
+              "tar_at_far_0.05": 0.775,
+              "tar_at_far_0.1": 0.775
+            }
+          },
+          "verification_pairwise": {
+            "calibrated_operating_point": {
+              "far": 0.254167,
+              "frr": 0.2875,
+              "tar": 0.7125,
+              "threshold": 0.133259
+            },
+            "eer": 0.275,
+            "eer_pct": 27.5,
+            "eer_threshold": 0.131749,
+            "genuine_summary": {
+              "count": 160,
+              "max": 0.527046,
+              "mean": 0.19759,
+              "median": 0.172414,
+              "min": 0.059628,
+              "std": 0.094313
+            },
+            "impostor_summary": {
+              "count": 1440,
+              "max": 0.294174,
+              "mean": 0.11356,
+              "median": 0.110727,
+              "min": 0.031814,
+              "std": 0.033062
+            },
+            "mean_time_ms": 7.6263,
+            "roc_auc": 0.809319,
+            "tar_at_far": {
+              "tar_at_far_0.01": 0.38125,
+              "tar_at_far_0.05": 0.50625,
+              "tar_at_far_0.1": 0.61875
+            }
+          }
+        },
+        "reversed_5to8_1to4": {
+          "aggregation": "max",
+          "closed_set": {
+            "cmc": [
+              0.8,
+              0.9,
+              0.925,
+              0.95,
+              0.95,
+              0.975,
+              0.975,
+              0.975,
+              0.975,
+              1.0
+            ],
+            "gallery_size": 10,
+            "mean_search_time_ms": 305.0519,
+            "num_probes": 40,
+            "rank1": 0.8,
+            "rank1_pct": 80.0,
+            "rank5": 0.95,
+            "rank5_note": "With gallery_size=10, random guessing yields Rank-5=50.0%.",
+            "rank5_pct": 95.0,
+            "rank5_random_baseline": 0.5
+          },
+          "gallery_imps": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "open_set": {
+            "calibrated_operating_point": {
+              "fnir": 0.175,
+              "fpir": 0.7,
+              "threshold": 0.165025
+            },
+            "fnir_at_fpir": {
+              "fnir_at_fpir_0.05": 0.36875,
+              "fnir_at_fpir_0.1": 0.34375,
+              "fnir_at_fpir_0.2": 0.2875
+            },
+            "gallery_size": 8,
+            "num_known_probes": 160,
+            "num_unknown_probes": 40
+          },
+          "probe_imps": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "verification_aggregated": {
+            "calibrated_operating_point": {
+              "far": 0.216667,
+              "frr": 0.05,
+              "tar": 0.95,
+              "threshold": 0.165025
+            },
+            "eer": 0.155556,
+            "eer_pct": 15.56,
+            "eer_threshold": 0.176263,
+            "genuine_summary": {
+              "count": 40,
+              "max": 0.527046,
+              "mean": 0.281335,
+              "median": 0.274604,
+              "min": 0.097014,
+              "std": 0.099107
+            },
+            "impostor_summary": {
+              "count": 360,
+              "max": 0.294174,
+              "mean": 0.144319,
+              "median": 0.141448,
+              "min": 0.087706,
+              "std": 0.03048
+            },
+            "mean_time_ms": 305.0519,
+            "roc_auc": 0.937813,
+            "tar_at_far": {
+              "tar_at_far_0.01": 0.65,
+              "tar_at_far_0.05": 0.775,
+              "tar_at_far_0.1": 0.8
+            }
+          },
+          "verification_pairwise": {
+            "calibrated_operating_point": {
+              "far": 0.273611,
+              "frr": 0.275,
+              "tar": 0.725,
+              "threshold": 0.131796
+            },
+            "eer": 0.275,
+            "eer_pct": 27.5,
+            "eer_threshold": 0.131749,
+            "genuine_summary": {
+              "count": 160,
+              "max": 0.527046,
+              "mean": 0.19759,
+              "median": 0.172414,
+              "min": 0.059628,
+              "std": 0.094313
+            },
+            "impostor_summary": {
+              "count": 1440,
+              "max": 0.294174,
+              "mean": 0.11356,
+              "median": 0.110727,
+              "min": 0.031814,
+              "std": 0.033062
+            },
+            "mean_time_ms": 7.6263,
+            "roc_auc": 0.809319,
+            "tar_at_far": {
+              "tar_at_far_0.01": 0.38125,
+              "tar_at_far_0.05": 0.50625,
+              "tar_at_far_0.1": 0.61875
+            }
+          }
+        }
+      },
+      "total_matrix_sec": 24.21
+    },
+    "DB3_B": {
+      "mean_pair_time_ms": 14.373,
+      "protocols": {
+        "forward_1to4_5to8": {
+          "aggregation": "max",
+          "closed_set": {
+            "cmc": [
+              0.925,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "gallery_size": 10,
+            "mean_search_time_ms": 574.9264,
+            "num_probes": 40,
+            "rank1": 0.925,
+            "rank1_pct": 92.5,
+            "rank5": 1.0,
+            "rank5_note": "With gallery_size=10, random guessing yields Rank-5=50.0%.",
+            "rank5_pct": 100.0,
+            "rank5_random_baseline": 0.5
+          },
+          "gallery_imps": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "open_set": {
+            "calibrated_operating_point": {
+              "fnir": 0.275,
+              "fpir": 0.05,
+              "threshold": 0.23492
+            },
+            "fnir_at_fpir": {
+              "fnir_at_fpir_0.05": 0.275,
+              "fnir_at_fpir_0.1": 0.15,
+              "fnir_at_fpir_0.2": 0.125
+            },
+            "gallery_size": 8,
+            "num_known_probes": 160,
+            "num_unknown_probes": 40
+          },
+          "probe_imps": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "verification_aggregated": {
+            "calibrated_operating_point": {
+              "far": 0.005556,
+              "frr": 0.275,
+              "tar": 0.725,
+              "threshold": 0.23492
+            },
+            "eer": 0.075,
+            "eer_pct": 7.5,
+            "eer_threshold": 0.191893,
+            "genuine_summary": {
+              "count": 40,
+              "max": 0.501412,
+              "mean": 0.290144,
+              "median": 0.274387,
+              "min": 0.186321,
+              "std": 0.076304
+            },
+            "impostor_summary": {
+              "count": 360,
+              "max": 0.246564,
+              "mean": 0.155454,
+              "median": 0.153931,
+              "min": 0.095746,
+              "std": 0.025112
+            },
+            "mean_time_ms": 574.9264,
+            "roc_auc": 0.987118,
+            "tar_at_far": {
+              "tar_at_far_0.01": 0.725,
+              "tar_at_far_0.05": 0.875,
+              "tar_at_far_0.1": 0.975
+            }
+          },
+          "verification_pairwise": {
+            "calibrated_operating_point": {
+              "far": 0.103472,
+              "frr": 0.25,
+              "tar": 0.75,
+              "threshold": 0.166667
+            },
+            "eer": 0.2,
+            "eer_pct": 20.0,
+            "eer_threshold": 0.153781,
+            "genuine_summary": {
+              "count": 160,
+              "max": 0.501412,
+              "mean": 0.226099,
+              "median": 0.219665,
+              "min": 0.07995,
+              "std": 0.078903
+            },
+            "impostor_summary": {
+              "count": 1440,
+              "max": 0.246564,
+              "mean": 0.129468,
+              "median": 0.126712,
+              "min": 0.054841,
+              "std": 0.028564
+            },
+            "mean_time_ms": 14.3732,
+            "roc_auc": 0.880603,
+            "tar_at_far": {
+              "tar_at_far_0.01": 0.56875,
+              "tar_at_far_0.05": 0.70625,
+              "tar_at_far_0.1": 0.75
+            }
+          }
+        },
+        "reversed_5to8_1to4": {
+          "aggregation": "max",
+          "closed_set": {
+            "cmc": [
+              0.975,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "gallery_size": 10,
+            "mean_search_time_ms": 574.9264,
+            "num_probes": 40,
+            "rank1": 0.975,
+            "rank1_pct": 97.5,
+            "rank5": 1.0,
+            "rank5_note": "With gallery_size=10, random guessing yields Rank-5=50.0%.",
+            "rank5_pct": 100.0,
+            "rank5_random_baseline": 0.5
+          },
+          "gallery_imps": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "open_set": {
+            "calibrated_operating_point": {
+              "fnir": 0.01875,
+              "fpir": 0.575,
+              "threshold": 0.191243
+            },
+            "fnir_at_fpir": {
+              "fnir_at_fpir_0.05": 0.19375,
+              "fnir_at_fpir_0.1": 0.19375,
+              "fnir_at_fpir_0.2": 0.06875
+            },
+            "gallery_size": 8,
+            "num_known_probes": 160,
+            "num_unknown_probes": 40
+          },
+          "probe_imps": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "verification_aggregated": {
+            "calibrated_operating_point": {
+              "far": 0.102778,
+              "frr": 0.0,
+              "tar": 1.0,
+              "threshold": 0.191243
+            },
+            "eer": 0.038889,
+            "eer_pct": 3.89,
+            "eer_threshold": 0.208073,
+            "genuine_summary": {
+              "count": 40,
+              "max": 0.501412,
+              "mean": 0.303601,
+              "median": 0.298786,
+              "min": 0.198536,
+              "std": 0.070026
+            },
+            "impostor_summary": {
+              "count": 360,
+              "max": 0.246564,
+              "mean": 0.156501,
+              "median": 0.154433,
+              "min": 0.092748,
+              "std": 0.025691
+            },
+            "mean_time_ms": 574.9264,
+            "roc_auc": 0.995208,
+            "tar_at_far": {
+              "tar_at_far_0.01": 0.825,
+              "tar_at_far_0.05": 0.975,
+              "tar_at_far_0.1": 1.0
+            }
+          },
+          "verification_pairwise": {
+            "calibrated_operating_point": {
+              "far": 0.189583,
+              "frr": 0.2,
+              "tar": 0.8,
+              "threshold": 0.154156
+            },
+            "eer": 0.2,
+            "eer_pct": 20.0,
+            "eer_threshold": 0.153781,
+            "genuine_summary": {
+              "count": 160,
+              "max": 0.501412,
+              "mean": 0.226099,
+              "median": 0.219665,
+              "min": 0.07995,
+              "std": 0.078903
+            },
+            "impostor_summary": {
+              "count": 1440,
+              "max": 0.246564,
+              "mean": 0.129468,
+              "median": 0.126712,
+              "min": 0.054841,
+              "std": 0.028564
+            },
+            "mean_time_ms": 14.3732,
+            "roc_auc": 0.880603,
+            "tar_at_far": {
+              "tar_at_far_0.01": 0.56875,
+              "tar_at_far_0.05": 0.70625,
+              "tar_at_far_0.1": 0.75
+            }
+          }
+        }
+      },
+      "total_matrix_sec": 45.61
+    }
+  },
+  "engine": "classical",
+  "matcher_config": {
+    "angle_tol_deg": 20.0,
+    "dist_tol": 15.0,
+    "hough_angle_bin_deg": 6.0,
+    "hough_top_k": 16,
+    "hough_trans_bin_px": 12.0,
+    "max_rotation_deg": 45.0,
+    "ransac_edge_angle_tol_deg": 18.0,
+    "ransac_edge_len_max": 160.0,
+    "ransac_edge_len_min": 18.0,
+    "ransac_edge_len_tol": 10.0,
+    "ransac_max_iterations": 250,
+    "refine_iterations": 3,
+    "require_same_type": true,
+    "score_mode": "geom_mean",
+    "seed": 42,
+    "type_mismatch_weight": 0.7
+  },
+  "method": "hough_alignment"
+}
