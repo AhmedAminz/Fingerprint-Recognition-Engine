@@ -1,16 +1,24 @@
-# Core numerical & image I/O (used in M0+)
+# Core numerical, scientific & image I/O
 numpy>=2.0
+scipy>=1.14
 Pillow>=10.0
 pandas>=2.2
 matplotlib>=3.8
+scikit-learn>=1.5
+
+# Deep learning (Siamese CNN)
+torch>=2.5
+
+# Interactive web application
+streamlit>=1.40
 
 # Testing
 pytest>=8.0
 
-# Notebooks
+# Jupyter notebooks
 ipykernel>=6.0
 nbformat>=5.9
+jupyter-client>=8.0
 
-# Note: Computer vision (opencv-python, scikit-image), deep learning (torch),
-# web UI (streamlit), and reporting (reportlab) dependencies will be pinned
-# here as each corresponding milestone is implemented.
+# Universal PDF report generation
+reportlab>=4.0
