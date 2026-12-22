@@ -10,7 +10,7 @@ End-to-end fingerprint recognition system comparing a **classical minutiae-based
 | **M1** | Shared 8-stage preprocessing pipeline, caching, visualization, notebooks `02`–`03` | **Complete** |
 | **M2** | CN minutiae extraction, multi-rule validation, templates, notebooks `04`–`05` | **Complete** |
 | **M3** | Baseline, Hough-voting, and RANSAC classical matchers, notebook `06` | **Complete** |
-| **M4** | Verification & identification modes | Pending |
+| **M4** | 1:1 verification & closed/open-set 1:N identification | **Complete** |
 | **M5** | Evaluation framework | Pending |
 | **M6** | Deep learning engine (Siamese CNN) | Pending |
 | **M7** | Streamlit application | Pending |
@@ -60,6 +60,8 @@ pytest
 - [Preprocessing Pipeline](docs/preprocessing.md)
 - [Minutiae Extraction & Validation](docs/minutiae_extraction.md)
 - [Classical Matching](docs/matching.md)
+- [Verification (1:1)](docs/verification.md)
+- [Identification (1:N)](docs/identification.md)
 - [Experiment Log](docs/experiment_log.md)
 - [Development Log](docs/development_log.md)
 - [Limitations](docs/limitations.md)

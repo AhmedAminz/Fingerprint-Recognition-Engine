@@ -134,4 +134,31 @@ Implement a translation-only baseline matcher alongside robust rotation-aware ge
 - *(followed by this documentation commit)*
 
 ### Next Phase
-**M4 — Recognition Modes (Verification & Identification)** (pending user approval).
+**M4 — Recognition Modes (Verification & Identification)** (completed below).
+
+---
+
+## M4 — Recognition Modes (2026-12-22)
+
+### Objective
+Implement 1:1 verification (multi-template aggregation) and 1:N identification (both closed-set and open-set with `"Unknown"` rejection) strictly over predefined single-database FVC2004 B galleries with no manual enrollment/registration.
+
+### Push Status
+`git push origin main` succeeded (`0c0ee50..2e411ef`), publishing all M3 commits to GitHub.
+
+### Decisions & Justifications
+1. **Strict namespace enforcement:** `group_gallery_by_identity`, `verify_identity`, and `identify_probe` reject mixed-database galleries or cross-database probe claims.
+2. **Multi-template aggregation:** Default `"max"` matches standard FVC multi-impression verification; `"mean"` and `"top_2_mean"` are configurable.
+3. **No manual enrollment:** Only read-only FVC2004 B galleries are supported.
+
+### Verification
+- `pytest` (in `ml_dl`): **79 passed, 0 failed** in `4.65s` (5 new test functions in `tests/test_recognition.py`).
+
+### Commits
+- `775a699` — `feat(recognition): add verification and identification result models`
+- `d01dd95` — `feat(recognition): implement 1:1 verification and closed/open-set 1:N identification`
+- `5e38fa3` — `test(recognition): add verification, identification, and namespace tests`
+- *(followed by this documentation commit)*
+
+### Next Phase
+**M5 — Evaluation Framework** (pending user approval).

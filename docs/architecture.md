@@ -1,6 +1,6 @@
 # System Architecture
 
-> **Status:** Milestones **M0–M3** completed. Components marked *Planned* have directory placeholders only and are not yet implemented.
+> **Status:** Milestones **M0–M4** completed. Components marked *Planned* have directory placeholders only and are not yet implemented.
 
 ## High-Level Design
 
@@ -14,7 +14,7 @@ flowchart TD
     Loader --> Prep["src/preprocessing/ Shared 8-Stage Pipeline (M1 - Implemented)"]
     Prep --> Minutiae["src/classical/ CN Extraction, Validation & Templates (M2 - Implemented)"]
     Minutiae --> Matcher["src/classical/matching.py Baseline, Hough & RANSAC (M3 - Implemented)"]
-    Matcher --> Modes["src/classical/ Recognition Modes (Planned: M4)"]
+    Matcher --> Modes["src/classical/recognition.py 1:1 & 1:N Modes (M4 - Implemented)"]
     Prep --> DL["src/deep_learning/ Siamese CNN (Planned: M6)"]
     Modes --> Eval["src/evaluation/ Metrics & Curves (Planned: M5)"]
     DL --> Eval
@@ -23,7 +23,7 @@ flowchart TD
     Eval --> App
 ```
 
-## Implemented Modules (M0–M3)
+## Implemented Modules (M0–M4)
 
 | Module | Responsibility |
 | --- | --- |
@@ -45,6 +45,8 @@ flowchart TD
 | `src/classical/visualization.py` | Minutiae overlay, 4-panel validation comparison, and matched-correspondence renderers. |
 | `src/classical/matching_models.py` | `RigidTransform`, `MatcherConfig`, `MatchPair`, and `MatchResult`. |
 | `src/classical/matching.py` | Baseline centroid, Hough-voting + Kabsch SVD, and edge-seeded RANSAC matchers behind `match_templates`. |
+| `src/classical/recognition_models.py` | `VerificationResult`, `IdentityCandidate`, `IdentificationResult`, and `UNKNOWN_IDENTITY`. |
+| `src/classical/recognition.py` | 1:1 verification and closed/open-set 1:N identification with multi-template aggregation and namespace guards. |
 
 ## Namespace Isolation Strategy
 
